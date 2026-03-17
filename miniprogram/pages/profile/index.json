@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "我的进度",
+  "usingComponents": {
+    "card": "/components/card/index",
+    "progress-bar": "/components/progress-bar/index",
+    "calendar": "/components/calendar/index",
+    "tab-bar": "/components/tab-bar/index",
+    "score-modal": "/components/score-modal/index"
+  }
+}

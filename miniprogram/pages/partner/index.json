@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "Ta的进度",
+  "usingComponents": {
+    "card": "/components/card/index",
+    "progress-bar": "/components/progress-bar/index",
+    "tab-bar": "/components/tab-bar/index",
+    "calendar": "/components/calendar/index",
+    "score-modal": "/components/score-modal/index"
+  }
+}

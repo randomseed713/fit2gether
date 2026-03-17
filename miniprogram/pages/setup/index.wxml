@@ -1,0 +1,70 @@
+<!-- pages/setup/index.wxml -->
+<view class="setup-page">
+  <view class="setup-card">
+    <text class="setup-title">初始化你的计划</text>
+
+    <view class="setup-form">
+      <!-- 角色选择 -->
+      <view class="form-section">
+        <text class="section-label">我是...</text>
+        <view class="role-options">
+          <view
+            class="role-option {{form.role === 'girl' ? 'active girl' : ''}}"
+            bindtap="selectRole"
+            data-role="girl"
+          >
+            <text class="role-emoji">❤️</text>
+            <text class="role-text">女朋友</text>
+          </view>
+          <view
+            class="role-option {{form.role === 'boy' ? 'active boy' : ''}}"
+            bindtap="selectRole"
+            data-role="boy"
+          >
+            <text class="role-emoji">💪</text>
+            <text class="role-text">男朋友</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 体重设置 -->
+      <view class="form-section weight-section">
+        <view class="weight-input">
+          <text class="section-label">初始体重 (斤)</text>
+          <input
+            class="weight-field"
+            type="digit"
+            value="{{form.startWeight}}"
+            bindinput="onStartWeightInput"
+          />
+        </view>
+        <view class="weight-input">
+          <text class="section-label">目标体重 (斤)</text>
+          <input
+            class="weight-field"
+            type="digit"
+            value="{{form.targetWeight}}"
+            bindinput="onTargetWeightInput"
+          />
+        </view>
+      </view>
+
+      <!-- 心愿 -->
+      <view class="form-section">
+        <text class="section-label">达成后的心愿</text>
+        <textarea
+          class="wish-field"
+          placeholder="比如：带我去吃大餐、送我一个礼物..."
+          value="{{form.wish}}"
+          bindinput="onWishInput"
+          maxlength="100"
+        />
+      </view>
+
+      <!-- 提交按钮 -->
+      <button class="submit-btn" bindtap="handleSubmit">
+        开启 100 天挑战
+      </button>
+    </view>
+  </view>
+</view>

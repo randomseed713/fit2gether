@@ -1,0 +1,353 @@
+<!-- pages/home/index.wxml -->
+<view class="home-page">
+  <!-- Header -->
+  <view class="header">
+    <view class="header-left">
+      <view class="logo">
+        <text class="logo-emoji">❤️</text>
+      </view>
+      <view class="header-info">
+        <text class="header-title">100天挑战</text>
+        <text class="header-day">Day {{daysPassed}} / 100</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Main Content -->
+  <view class="main-content">
+    <!-- 未配对提示 -->
+    <view wx:if="{{!hasPartner}}" class="invite-tip">
+      <text class="tip-text">还没有伴侣？邀请Ta一起挑战吧！</text>
+      <navigator url="/pages/invite/index" class="tip-link">去邀请</navigator>
+    </view>
+
+    <!-- 今日打卡状态 -->
+    <card>
+      <view class="section-title">
+        <text class="section-emoji">📅</text>
+        <text class="section-text">今日打卡状态</text>
+      </view>
+
+      <!-- 饮水和运动 -->
+      <view class="stats-grid">
+        <view class="stat-card water">
+          <view class="stat-icon {{todayCheckin.water >= 2000 ? 'active' : ''}}">💧</view>
+          <view class="stat-info">
+            <text class="stat-label">饮水</text>
+            <text class="stat-value">{{todayCheckin.water || 0}} / 2000ml</text>
+          </view>
+        </view>
+        <view class="stat-card exercise">
+          <view class="stat-icon {{todayCheckin.exercise ? 'active' : ''}}">🏋️</view>
+          <view class="stat-info">
+            <text class="stat-label">运动</text>
+            <text class="stat-value">{{todayCheckin.exercise ? '已完成' : '待打卡'}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 三餐 -->
+      <view class="meals-list">
+        <view class="meal-item" wx:for="{{meals}}" wx:key="key">
+          <view class="meal-dot {{todayCheckin[item.key].completed ? 'checked' : ''}}"></view>
+          <text class="meal-label">{{item.label}}</text>
+          <text class="meal-food" wx:if="{{todayCheckin[item.key].completed && todayCheckin[item.key].food}}">{{todayCheckin[item.key].food}}</text>
+        </view>
+      </view>
+
+      <!-- 饱腹指数 -->
+      <view class="satiety-card">
+        <view class="satiety-header">
+          <text class="satiety-emoji">📊</text>
+          <text class="satiety-label">饱腹指数</text>
+        </view>
+        <text class="satiety-value">{{todayCheckin.satiety || 0}}</text>
+      </view>
+
+      <!-- AI评分结果 -->
+      <view class="ai-score-section" wx:if="{{todayScore}}">
+        <view class="score-header">
+          <view class="score-title">
+            <text class="section-emoji">🤖</text>
+            <text class="section-text">AI 评分结果</text>
+          </view>
+          <view class="rules-toggle" bindtap="toggleRules">
+            <text class="toggle-icon">?</text>
+          </view>
+        </view>
+        <view class="score-display">
+          <text class="score-total">{{todayScore.total}}</text>
+          <text class="score-unit">分</text>
+        </view>
+        <view class="score-details" wx:if="{{todayScore.estimatedIntake || todayScore.estimatedBurn}}">
+          <view class="detail-item" wx:if="{{todayScore.estimatedIntake}}">
+            <text class="detail-label">估算摄入</text>
+            <text class="detail-value">{{todayScore.estimatedIntake}} kcal</text>
+          </view>
+          <view class="detail-item" wx:if="{{todayScore.estimatedBurn}}">
+            <text class="detail-label">估算消耗</text>
+            <text class="detail-value">{{todayScore.estimatedBurn}} kcal</text>
+          </view>
+        </view>
+        <view class="score-comment" wx:if="{{todayScore.comment}}">
+          <text class="comment-label">点评</text>
+          <text class="comment-text">{{todayScore.comment}}</text>
+        </view>
+        <view class="score-suggestions" wx:if="{{todayScore.suggestions}}">
+          <text class="suggestions-label">建议</text>
+          <text class="suggestions-text">{{todayScore.suggestions}}</text>
+        </view>
+      </view>
+    </card>
+  </view>
+
+  <!-- 评分规则弹窗 -->
+  <view class="modal-mask" wx:if="{{showRules}}" bindtap="toggleRules">
+    <view class="modal-container" catchtap>
+      <view class="modal-header">
+        <text class="modal-title">评分规则说明</text>
+        <view class="modal-close" bindtap="toggleRules">
+          <text>×</text>
+        </view>
+      </view>
+
+      <scroll-view class="modal-body" scroll-y>
+        <view class="rules-content">
+          <!-- 总分说明 -->
+          <view class="total-score">
+            <text class="total-label">总分</text>
+            <text class="total-value">100 分</text>
+          </view>
+
+          <!-- 饮食评分 -->
+          <view class="rule-section">
+            <view class="rule-header">
+              <text class="rule-emoji">🍽️</text>
+              <text class="rule-title">饮食完成度和热量（50分）</text>
+            </view>
+
+            <view class="rule-group">
+              <view class="rule-subtitle">【减脂目标 - 女性】</view>
+              <view class="rule-item">
+                <text class="rule-score">50分</text>
+                <text class="rule-desc">热量 1000-1400 大卡</text>
+              </view>
+              <view class="rule-item">
+                <text class="rule-score">42分</text>
+                <text class="rule-desc">热量 1400-1600 大卡</text>
+              </view>
+              <view class="rule-item warning">
+                <text class="rule-score">25分</text>
+                <text class="rule-desc">热量 &lt;1000 或 &gt;1600 大卡</text>
+              </view>
+              <view class="rule-item">
+                <text class="rule-score">0分</text>
+                <text class="rule-desc">未记录饮食</text>
+              </view>
+            </view>
+
+            <view class="rule-group">
+              <view class="rule-subtitle">【减脂目标 - 男性】</view>
+              <view class="rule-item">
+                <text class="rule-score">50分</text>
+                <text class="rule-desc">热量 1200-1500 大卡</text>
+              </view>
+              <view class="rule-item">
+                <text class="rule-score">42分</text>
+                <text class="rule-desc">热量 1500-1800 大卡</text>
+              </view>
+              <view class="rule-item warning">
+                <text class="rule-score">25分</text>
+                <text class="rule-desc">热量 &lt;1200 或 &gt;1800 大卡</text>
+              </view>
+              <view class="rule-item">
+                <text class="rule-score">0分</text>
+                <text class="rule-desc">未记录饮食</text>
+              </view>
+            </view>
+
+            <view class="rule-group">
+              <view class="rule-subtitle">【增重目标 - 女性】</view>
+              <view class="rule-item">
+                <text class="rule-score">50分</text>
+                <text class="rule-desc">三餐完成 + 热量 ≥2200 大卡</text>
+              </view>
+              <view class="rule-item">
+                <text class="rule-score">42分</text>
+                <text class="rule-desc">三餐完成 + 热量 1800-2200 大卡</text>
+              </view>
+              <view class="rule-item">
+                <text class="rule-score">30分</text>
+                <text class="rule-desc">三餐完成 + 热量 &lt;1800 大卡</text>
+              </view>
+              <view class="rule-item penalty">
+                <text class="rule-score">-15分</text>
+                <text class="rule-desc">缺一餐</text>
+              </view>
+              <view class="rule-item penalty">
+                <text class="rule-score">-30分</text>
+                <text class="rule-desc">缺两餐</text>
+              </view>
+            </view>
+
+            <view class="rule-group">
+              <view class="rule-subtitle">【增重目标 - 男性】</view>
+              <view class="rule-item">
+                <text class="rule-score">50分</text>
+                <text class="rule-desc">三餐完成 + 热量 ≥2500 大卡</text>
+              </view>
+              <view class="rule-item">
+                <text class="rule-score">42分</text>
+                <text class="rule-desc">三餐完成 + 热量 2000-2500 大卡</text>
+              </view>
+              <view class="rule-item">
+                <text class="rule-score">30分</text>
+                <text class="rule-desc">三餐完成 + 热量 &lt;2000 大卡</text>
+              </view>
+              <view class="rule-item penalty">
+                <text class="rule-score">-15分</text>
+                <text class="rule-desc">缺一餐</text>
+              </view>
+              <view class="rule-item penalty">
+                <text class="rule-score">-30分</text>
+                <text class="rule-desc">缺两餐</text>
+              </view>
+            </view>
+          </view>
+
+          <!-- 运动评分 -->
+          <view class="rule-section">
+            <view class="rule-header">
+              <text class="rule-emoji">🏃</text>
+              <text class="rule-title">运动情况和热量消耗（25分）</text>
+            </view>
+
+            <view class="rule-group">
+              <view class="rule-subtitle">【减脂目标】</view>
+              <view class="rule-item">
+                <text class="rule-score">25分</text>
+                <text class="rule-desc">消耗 ≥300 大卡</text>
+              </view>
+              <view class="rule-item">
+                <text class="rule-score">20分</text>
+                <text class="rule-desc">消耗 200-300 大卡</text>
+              </view>
+              <view class="rule-item">
+                <text class="rule-score">15分</text>
+                <text class="rule-desc">消耗 100-200 大卡</text>
+              </view>
+              <view class="rule-item">
+                <text class="rule-score">8分</text>
+                <text class="rule-desc">消耗 &lt;100 大卡</text>
+              </view>
+              <view class="rule-item">
+                <text class="rule-score">0分</text>
+                <text class="rule-desc">未运动</text>
+              </view>
+            </view>
+
+            <view class="rule-group">
+              <view class="rule-subtitle">【增重目标】</view>
+              <view class="rule-item">
+                <text class="rule-score">25分</text>
+                <text class="rule-desc">消耗 150-300 大卡（适度运动）</text>
+              </view>
+              <view class="rule-item">
+                <text class="rule-score">22分</text>
+                <text class="rule-desc">消耗 &lt;150 大卡</text>
+              </view>
+              <view class="rule-item">
+                <text class="rule-score">15分</text>
+                <text class="rule-desc">消耗 300-500 大卡</text>
+              </view>
+              <view class="rule-item warning">
+                <text class="rule-score">8分</text>
+                <text class="rule-desc">消耗 ≥500 大卡（消耗过多）</text>
+              </view>
+              <view class="rule-item">
+                <text class="rule-score">18分</text>
+                <text class="rule-desc">未运动</text>
+              </view>
+            </view>
+          </view>
+
+          <!-- 饱腹指数评分 -->
+          <view class="rule-section">
+            <view class="rule-header">
+              <text class="rule-emoji">📊</text>
+              <text class="rule-title">饱腹指数（25分）</text>
+            </view>
+
+            <view class="rule-group">
+              <view class="rule-subtitle">【减脂目标】（适度饥饿为佳）</view>
+              <view class="rule-item">
+                <text class="rule-score">25分</text>
+                <text class="rule-desc">指数 3-4（轻微饥饿，控制得当）</text>
+              </view>
+              <view class="rule-item">
+                <text class="rule-score">20分</text>
+                <text class="rule-desc">指数 5-6（适中）</text>
+              </view>
+              <view class="rule-item warning">
+                <text class="rule-score">15分</text>
+                <text class="rule-desc">指数 0-2（过度饥饿，有反弹风险）</text>
+              </view>
+              <view class="rule-item">
+                <text class="rule-score">10分</text>
+                <text class="rule-desc">指数 7-8</text>
+              </view>
+              <view class="rule-item">
+                <text class="rule-score">5分</text>
+                <text class="rule-desc">指数 9-10</text>
+              </view>
+            </view>
+
+            <view class="rule-group">
+              <view class="rule-subtitle">【增重目标】（高饱腹为佳）</view>
+              <view class="rule-item">
+                <text class="rule-score">25分</text>
+                <text class="rule-desc">指数 8-10</text>
+              </view>
+              <view class="rule-item">
+                <text class="rule-score">20分</text>
+                <text class="rule-desc">指数 6-7</text>
+              </view>
+              <view class="rule-item">
+                <text class="rule-score">15分</text>
+                <text class="rule-desc">指数 5</text>
+              </view>
+              <view class="rule-item">
+                <text class="rule-score">10分</text>
+                <text class="rule-desc">指数 3-4</text>
+              </view>
+              <view class="rule-item">
+                <text class="rule-score">5分</text>
+                <text class="rule-desc">指数 0-2</text>
+              </view>
+            </view>
+          </view>
+
+          <!-- 健康提示 -->
+          <view class="health-tip">
+            <view class="tip-title">健康风险提示</view>
+            <view class="tip-content">
+              <text>热量 &lt;1000 大卡：热量摄入过低，可能影响健康和代谢</text>
+              <text>饱腹指数 0-2：过度饥饿可能导致暴饮暴食反弹</text>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 底部打卡按钮 -->
+  <view class="action-bar">
+    <button class="checkin-btn" bindtap="goToCheckin">
+      <text class="btn-icon">➕</text>
+      <text class="btn-text">今日打卡记录</text>
+    </button>
+  </view>
+
+  <!-- Tab Bar -->
+  <tab-bar activeTab="home"></tab-bar>
+</view>

@@ -1,0 +1,100 @@
+<!-- pages/invite/index.wxml -->
+<view class="invite-page">
+  <!-- 无邀请状态 -->
+  <block wx:if="{{!invite}}">
+    <view class="empty-state">
+      <view class="empty-icon">💌</view>
+      <text class="empty-title">邀请你的另一半</text>
+      <text class="empty-desc">一起完成100天健康计划</text>
+      <button class="btn-primary" bindtap="handleCreateInvite">发起邀请</button>
+    </view>
+  </block>
+
+  <!-- 等待接受状态 -->
+  <block wx:elif="{{invite.status === 'pending'}}">
+    <view class="invite-card">
+      <view class="invite-status">
+        <view class="status-icon">⏳</view>
+        <text class="status-text">等待对方接受...</text>
+        <text class="countdown">剩余时间: <text class="countdown-time">{{countdown}}</text></text>
+      </view>
+
+      <!-- 邀请码区域 -->
+      <view class="invite-code-section">
+        <text class="invite-code-label">邀请码</text>
+        <view class="invite-code-box">
+          <text class="invite-code">{{invite._id}}</text>
+        </view>
+        <text class="invite-code-tip">将邀请码发送给Ta，在"邀请接受"页面输入即可接受邀请</text>
+      </view>
+
+      <view class="btn-group">
+        <button class="btn-primary" bindtap="copyInviteCode">复制邀请码</button>
+        <button class="btn-outline" bindtap="handleCancel">取消邀请</button>
+      </view>
+    </view>
+  </block>
+
+  <!-- 已接受状态 -->
+  <block wx:elif="{{invite.status === 'accepted'}}">
+    <view class="invite-card">
+      <view class="invite-status">
+        <view class="status-icon">💕</view>
+        <text class="status-text">对方已接受邀请</text>
+        <text class="countdown">你们已成功配对！</text>
+      </view>
+
+      <view class="success-info" wx:if="{{partnerProfile}}">
+        <image class="partner-avatar" src="{{partnerProfile.avatar || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+        <text class="partner-name">{{partnerProfile.name}}</text>
+      </view>
+
+      <button class="btn-primary" bindtap="goToPartner">查看伴侣</button>
+      <button class="btn-outline" bindtap="showRemovePartnerModal">解除配对</button>
+    </view>
+  </block>
+
+  <!-- 已拒绝/已过期/已取消状态 -->
+  <block wx:else>
+    <view class="invite-card">
+      <view class="invite-status">
+        <view class="status-icon">{{invite.status === 'rejected' ? '😢' : '⏰'}}</view>
+        <text class="status-text">
+          {{invite.status === 'rejected' ? '对方已拒绝' : invite.status === 'expired' ? '邀请已过期' : '邀请已取消'}}
+        </text>
+        <text class="countdown">可以重新发起邀请</text>
+      </view>
+
+      <button class="btn-primary" bindtap="handleCreateInvite">重新邀请</button>
+    </view>
+  </block>
+
+  <!-- Tab Bar -->
+  <tab-bar activeTab="partner"></tab-bar>
+
+  <!-- 解除配对确认弹窗 -->
+  <view class="modal-mask" wx:if="{{showRemovePartnerModal}}" bindtap="hideRemovePartnerModal">
+    <view class="modal-container" catchtap>
+      <view class="modal-header">
+        <text class="modal-title">确认解除配对</text>
+        <view class="modal-close" bindtap="hideRemovePartnerModal">
+          <text>×</text>
+        </view>
+      </view>
+      <view class="modal-body">
+        <view class="modal-content">
+          <text class="modal-warning">解除与 {{partnerProfile.name}} 的伴侣关系后：</text>
+          <view class="modal-tips">
+            <text>1. 你们将无法查看彼此的打卡记录</text>
+            <text>2. 你可以发起新的邀请</text>
+            <text>3. 此操作不可撤销</text>
+          </view>
+        </view>
+      </view>
+      <view class="modal-footer">
+        <button class="modal-btn cancel" bindtap="hideRemovePartnerModal">取消</button>
+        <button class="modal-btn confirm" bindtap="handleRemovePartner">确认解除</button>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,6 @@
+<!-- components/progress-bar/index.wxml -->
+<view class="progress-bar">
+  <view class="progress-track">
+    <view class="progress-fill {{color}}" style="width: {{progress}}%"></view>
+  </view>
+</view>

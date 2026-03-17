@@ -1,0 +1,151 @@
+<!-- pages/checkin/index.wxml -->
+<view class="checkin-page">
+  <view class="checkin-form">
+    <!-- 日期选择 -->
+    <view class="form-section">
+      <view class="section-header">
+        <text class="section-emoji">📅</text>
+        <text class="section-label">选择日期</text>
+      </view>
+      <picker mode="date" value="{{form.date}}" bindchange="onDateChange">
+        <view class="date-picker">
+          <text class="date-value">{{form.date}}</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 体重 -->
+    <view class="form-section">
+      <view class="section-header">
+        <text class="section-emoji">⚖️</text>
+        <text class="section-label">今日体重 (斤，可选)</text>
+      </view>
+      <input
+        class="input-field weight-input"
+        type="digit"
+        value="{{form.weight}}"
+        bindinput="onWeightInput"
+        placeholder="不填则使用上次数据"
+      />
+    </view>
+
+    <!-- 饮水量 -->
+    <view class="form-section">
+      <view class="section-header">
+        <text class="section-emoji">💧</text>
+        <text class="section-label">饮水量 (ml) - 目标 2000ml</text>
+      </view>
+      <view class="water-control-group">
+        <button class="water-btn minus" bindtap="addWater" data-amount="-500">-500</button>
+        <text class="water-value">{{form.water || 0}}</text>
+        <button class="water-btn plus" bindtap="addWater" data-amount="500">+500</button>
+      </view>
+      <view class="water-progress">
+        <view class="water-bar" style="width: {{waterPercent}}%"></view>
+      </view>
+    </view>
+
+    <!-- 三餐 -->
+    <view class="form-section">
+      <text class="section-label">饮食打卡</text>
+      <view class="meals-section">
+        <view class="meal-card" wx:for="{{mealConfig}}" wx:key="key">
+          <view class="meal-header">
+            <text class="meal-emoji">{{item.emoji}}</text>
+            <text class="meal-name">{{item.label}}</text>
+            <view
+              class="meal-check {{form[item.key].completed ? 'checked' : ''}}"
+              bindtap="toggleMeal"
+              data-key="{{item.key}}"
+            >
+              <text wx:if="{{form[item.key].completed}}">✓</text>
+            </view>
+          </view>
+          <view class="meal-detail" wx:if="{{form[item.key].completed}}">
+            <input
+              class="meal-food-input"
+              value="{{form[item.key].food}}"
+              bindinput="onMealFoodInput"
+              data-key="{{item.key}}"
+              placeholder="吃了什么？"
+            />
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 运动 -->
+    <view class="form-section">
+      <text class="section-label">运动与状态</text>
+      <view
+        class="exercise-card {{form.exercise ? 'active' : ''}}"
+        bindtap="toggleExercise"
+      >
+        <view class="exercise-info">
+          <text class="exercise-emoji">🏋️</text>
+          <text class="exercise-label">今日运动</text>
+        </view>
+        <view class="exercise-check" wx:if="{{form.exercise}}">✓</view>
+      </view>
+
+      <view class="exercise-detail" wx:if="{{form.exercise}}">
+        <view class="detail-row">
+          <text class="detail-label">运动项目</text>
+          <input
+            class="detail-input"
+            value="{{form.exerciseDetail}}"
+            bindinput="onExerciseDetailInput"
+            placeholder="如：跑步、瑜伽"
+          />
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">时长 (分钟)</text>
+          <input
+            class="detail-input"
+            type="number"
+            value="{{form.exerciseDuration}}"
+            bindinput="onExerciseDurationInput"
+            placeholder="运动时长"
+          />
+        </view>
+      </view>
+    </view>
+
+    <!-- 饱腹指数 -->
+    <view class="form-section">
+      <view class="satiety-card">
+        <view class="satiety-header">
+          <text class="satiety-emoji">📊</text>
+          <text class="satiety-label">饱腹指数</text>
+          <text class="satiety-value">{{form.satiety}}</text>
+        </view>
+        <slider
+          class="satiety-slider"
+          min="0"
+          max="10"
+          step="0.5"
+          value="{{form.satiety}}"
+          bindchange="onSatietyChange"
+          activeColor="#f43f5e"
+          backgroundColor="#f3f4f6"
+        />
+        <view class="satiety-labels">
+          <text class="satiety-label-left">非常饥饿</text>
+          <text class="satiety-label-right">非常饱</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 提交按钮 -->
+    <button class="submit-btn" bindtap="handleSubmit">
+      保存打卡记录
+    </button>
+  </view>
+
+  <!-- 评分结果弹窗 -->
+  <score-modal
+    visible="{{showScoreModal}}"
+    score="{{scoreResult}}"
+    bindclose="closeScoreModal"
+  />
+</view>

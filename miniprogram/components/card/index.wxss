@@ -1,0 +1,17 @@
+/* components/card/index.wxss */
+.card {
+  background: #fff;
+  border-radius: 32rpx;
+  box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.04);
+  border: 1rpx solid #f0f0f0;
+  padding: 48rpx;
+  margin-bottom: 32rpx;
+}
+
+.card.pink {
+  border-color: rgba(244, 63, 94, 0.1);
+}
+
+.card.blue {
+  border-color: rgba(14, 165, 233, 0.1);
+}

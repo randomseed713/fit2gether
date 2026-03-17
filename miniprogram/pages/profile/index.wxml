@@ -1,0 +1,181 @@
+<!-- pages/profile/index.wxml -->
+<view class="profile-page">
+  <!-- 体重进度卡片 -->
+  <card className="{{profile.role === 'girl' ? 'pink' : 'blue'}}">
+    <view class="weight-header">
+      <view>
+        <text class="weight-label">我的进度</text>
+        <text class="weight-current">{{currentWeight}} <text class="weight-unit">斤</text></text>
+      </view>
+      <view class="weight-actions">
+        <view class="edit-btn" bindtap="openEditModal">
+          <text class="edit-icon">✏️</text>
+        </view>
+        <view class="weight-icon {{profile.role === 'girl' ? 'pink' : 'blue'}}">
+          <text>{{profile.role === 'girl' ? '❤️' : '💪'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="weight-range">
+      <text class="range-start">{{profile.startWeight}}斤</text>
+      <text class="range-target">目标: {{profile.targetWeight}}斤</text>
+    </view>
+
+    <progress-bar progress="{{weightProgress}}" color="{{profile.role === 'girl' ? 'pink' : 'blue'}}"></progress-bar>
+
+    <view class="weight-wish" wx:if="{{profile.wish}}">
+      <text class="wish-label">心愿: {{profile.wish}}</text>
+    </view>
+  </card>
+
+  <!-- 统计卡片 -->
+  <view class="stats-grid">
+    <view class="stat-card blue">
+      <text class="stat-label">平均饮水</text>
+      <text class="stat-value">{{avgWater}}<text class="stat-unit">ml</text></text>
+    </view>
+    <view class="stat-card green">
+      <text class="stat-label">运动天数</text>
+      <text class="stat-value">{{exerciseDays}}<text class="stat-unit">天</text></text>
+    </view>
+  </view>
+
+  <!-- 日历 -->
+  <card>
+    <calendar
+      checkedDates="{{checkedDates}}"
+      selectedDate="{{selectedDate}}"
+      bindselect="onCalendarSelect"
+    />
+
+    <!-- 打卡详情 -->
+    <view class="checkin-detail" wx:if="{{selectedCheckin}}">
+      <view class="detail-header">
+        <text class="detail-date">{{selectedDateDisplay}} 打卡详情</text>
+        <text class="detail-weight">{{selectedCheckin.weight}} 斤</text>
+      </view>
+      <view class="detail-grid">
+        <view class="detail-item">
+          <text class="detail-emoji">💧</text>
+          <text class="detail-text">饮水: {{selectedCheckin.water}}ml</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-emoji">🏋️</text>
+          <text class="detail-text">运动: {{selectedCheckin.exercise ? selectedCheckin.exerciseDetail + ' (' + selectedCheckin.exerciseDuration + 'min)' : '未完成'}}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-emoji">📊</text>
+          <text class="detail-text">饱腹感: {{selectedCheckin.satiety}}</text>
+        </view>
+      </view>
+      <view class="detail-meals">
+        <view class="detail-meal" wx:for="{{meals}}" wx:key="key">
+          <view class="meal-badge">{{item.shortLabel}}</view>
+          <text class="meal-status">{{selectedCheckin[item.key].completed ? (selectedCheckin[item.key].food || '已打卡') : '未打卡'}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="no-checkin" wx:else>
+      <text class="no-checkin-text">{{selectedDateDisplay}} 没有打卡记录</text>
+    </view>
+  </card>
+
+  <!-- 体重趋势 -->
+  <card>
+    <view class="chart-header">
+      <text class="chart-emoji">📈</text>
+      <text class="chart-title">体重趋势</text>
+    </view>
+
+    <canvas type="2d" class="chart-canvas" id="weightChart"></canvas>
+
+    <view class="trend-legend">
+      <text class="legend-start">起始: {{profile.startWeight}}斤</text>
+      <text class="legend-target">目标: {{profile.targetWeight}}斤</text>
+    </view>
+  </card>
+
+  <!-- 饱腹感趋势 -->
+  <card>
+    <view class="chart-header">
+      <text class="chart-emoji">📊</text>
+      <text class="chart-title">饱腹感趋势</text>
+    </view>
+
+    <canvas type="2d" class="chart-canvas" id="satietyChart"></canvas>
+
+    <view class="satiety-legend">
+      <view class="satiety-scale">
+        <text class="scale-item low">0-2 过度饥饿</text>
+        <text class="scale-item mid">3-6 适中</text>
+        <text class="scale-item high">7-10 饱腹</text>
+      </view>
+    </view>
+  </card>
+
+  <!-- Tab Bar -->
+  <tab-bar activeTab="me"></tab-bar>
+
+  <!-- 评分详情弹窗 -->
+  <score-modal
+    visible="{{showScoreModal}}"
+    score="{{scoreResult}}"
+    bindclose="closeScoreModal"
+  />
+
+  <!-- 编辑目标弹窗 -->
+  <view class="edit-modal-mask" wx:if="{{showEditModal}}" bindtap="closeEditModal">
+    <view class="edit-modal-container" catchtap>
+      <view class="edit-modal-header">
+        <text class="edit-modal-title">修改设置</text>
+        <view class="edit-modal-close" bindtap="closeEditModal">
+          <text>×</text>
+        </view>
+      </view>
+
+      <view class="edit-modal-body">
+        <!-- 初始体重 -->
+        <view class="edit-field">
+          <text class="edit-label">初始体重 (斤)</text>
+          <input
+            class="edit-input"
+            type="digit"
+            value="{{editForm.startWeight}}"
+            bindinput="onStartWeightInput"
+            placeholder="请输入初始体重"
+          />
+        </view>
+
+        <!-- 目标体重 -->
+        <view class="edit-field">
+          <text class="edit-label">目标体重 (斤)</text>
+          <input
+            class="edit-input"
+            type="digit"
+            value="{{editForm.targetWeight}}"
+            bindinput="onTargetWeightInput"
+            placeholder="请输入目标体重"
+          />
+        </view>
+
+        <!-- 心愿 -->
+        <view class="edit-field">
+          <text class="edit-label">达成后的心愿</text>
+          <textarea
+            class="edit-textarea"
+            placeholder="比如：带我去吃大餐、送我一个礼物..."
+            value="{{editForm.wish}}"
+            bindinput="onWishInput"
+            maxlength="100"
+          />
+        </view>
+      </view>
+
+      <view class="edit-modal-footer">
+        <button class="edit-cancel-btn" bindtap="closeEditModal">取消</button>
+        <button class="edit-save-btn" bindtap="saveEdit">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

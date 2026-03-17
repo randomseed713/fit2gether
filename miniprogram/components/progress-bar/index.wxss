@@ -1,0 +1,30 @@
+/* components/progress-bar/index.wxss */
+.progress-bar {
+  width: 100%;
+}
+
+.progress-track {
+  width: 100%;
+  background: #f3f4f6;
+  border-radius: 999rpx;
+  height: 20rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999rpx;
+  transition: width 0.3s ease;
+}
+
+.progress-fill.pink {
+  background: linear-gradient(90deg, #f43f5e, #fb7185);
+}
+
+.progress-fill.blue {
+  background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+}
+
+.progress-fill.green {
+  background: linear-gradient(90deg, #10b981, #34d399);
+}

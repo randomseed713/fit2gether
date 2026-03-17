@@ -1,0 +1,29 @@
+<!-- pages/login/index.wxml -->
+<view class="login-page">
+  <view class="login-content">
+    <!-- Logo 区域 -->
+    <view class="logo-area">
+      <view class="logo-icon">
+        <text class="logo-emoji">❤️</text>
+      </view>
+      <text class="logo-title">百日契约</text>
+      <text class="logo-subtitle">记录你们的 100 天健康之旅</text>
+      <text class="logo-desc">共同进步，达成心愿</text>
+    </view>
+
+    <!-- 登录按钮 -->
+    <view class="login-actions">
+      <button class="login-btn primary" bindtap="handleLogin" disabled="{{loading}}">
+        <text class="btn-icon">🔥</text>
+        <text class="btn-text">{{loading ? '初始化中...' : '开始我们的计划'}}</text>
+      </button>
+
+      <view class="login-tips">
+        <text class="tip-text">登录即表示同意</text>
+        <text class="tip-link">《用户协议》</text>
+        <text class="tip-text">和</text>
+        <text class="tip-link">《隐私政策》</text>
+      </view>
+    </view>
+  </view>
+</view>

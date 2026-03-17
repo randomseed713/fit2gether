@@ -1,0 +1,51 @@
+<!-- 评分结果弹窗 -->
+<view class="modal-mask" wx:if="{{visible}}" bindtap="onClose">
+  <view class="modal-container" catchtap>
+    <view class="modal-header">
+      <text class="modal-title">今日评分</text>
+      <view class="modal-close" bindtap="onClose">
+        <text>×</text>
+      </view>
+    </view>
+
+    <view class="modal-body">
+      <!-- 分数展示 -->
+      <view class="score-section">
+        <view class="score-circle {{scoreLevel}}">
+          <text class="score-number">{{score.total}}</text>
+          <text class="score-unit">分</text>
+        </view>
+        <text class="score-level">{{scoreLevelText}}</text>
+      </view>
+
+      <!-- 数据概览 -->
+      <view class="data-section">
+        <view class="section-title">数据概览</view>
+        <view class="data-row">
+          <text class="data-label">估算摄入</text>
+          <text class="data-value">{{score.estimatedIntake}} 大卡</text>
+        </view>
+        <view class="data-row">
+          <text class="data-label">估算消耗</text>
+          <text class="data-value">{{score.estimatedBurn}} 大卡</text>
+        </view>
+      </view>
+
+      <!-- 评语 -->
+      <view class="comment-section" wx:if="{{score.comment}}">
+        <view class="section-title">评语</view>
+        <text class="comment-text">{{score.comment}}</text>
+      </view>
+
+      <!-- 建议 -->
+      <view class="suggestions-section" wx:if="{{score.suggestions}}">
+        <view class="section-title">建议</view>
+        <text class="suggestions-text">{{score.suggestions}}</text>
+      </view>
+    </view>
+
+    <view class="modal-footer">
+      <button class="confirm-btn" bindtap="onClose">确定</button>
+    </view>
+  </view>
+</view>

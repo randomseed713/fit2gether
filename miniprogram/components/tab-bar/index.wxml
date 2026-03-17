@@ -1,0 +1,27 @@
+<!-- components/tab-bar/index.wxml -->
+<view class="tab-bar">
+  <view
+    class="tab-item {{activeTab === 'home' ? 'active' : ''}}"
+    bindtap="onTabTap"
+    data-tab="home"
+  >
+    <image class="tab-icon" src="/images/icons/home{{activeTab === 'home' ? '-active' : ''}}.png" mode="aspectFit"></image>
+    <text class="tab-text">首页</text>
+  </view>
+  <view
+    class="tab-item {{activeTab === 'me' ? 'active' : ''}}"
+    bindtap="onTabTap"
+    data-tab="me"
+  >
+    <image class="tab-icon" src="/images/icons/user{{activeTab === 'me' ? '-active' : ''}}.png" mode="aspectFit"></image>
+    <text class="tab-text">我的</text>
+  </view>
+  <view
+    class="tab-item {{activeTab === 'partner' ? 'active' : ''}}"
+    bindtap="onTabTap"
+    data-tab="partner"
+  >
+    <image class="tab-icon" src="/images/icons/heart{{activeTab === 'partner' ? '-active' : ''}}.png" mode="aspectFit"></image>
+    <text class="tab-text">Ta</text>
+  </view>
+</view>

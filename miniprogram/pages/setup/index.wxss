@@ -1,0 +1,141 @@
+/* pages/setup/index.wxss */
+.setup-page {
+  min-height: 100vh;
+  background: #f9fafb;
+  padding: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.setup-card {
+  width: 100%;
+  background: #fff;
+  border-radius: 48rpx;
+  padding: 64rpx 48rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.06);
+}
+
+.setup-title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #1f2937;
+  text-align: center;
+  display: block;
+  margin-bottom: 64rpx;
+}
+
+.setup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 48rpx;
+}
+
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.section-label {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #374151;
+}
+
+.role-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32rpx;
+}
+
+.role-option {
+  padding: 32rpx;
+  border-radius: 24rpx;
+  border: 4rpx solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+  transition: all 0.2s;
+}
+
+.role-option.active {
+  border-color: #f43f5e;
+  background: #fff1f2;
+}
+
+.role-option.active.boy {
+  border-color: #0ea5e9;
+  background: #e0f2fe;
+}
+
+.role-emoji {
+  font-size: 64rpx;
+}
+
+.role-text {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #9ca3af;
+}
+
+.role-option.active .role-text {
+  color: #f43f5e;
+}
+
+.role-option.active.boy .role-text {
+  color: #0ea5e9;
+}
+
+.weight-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32rpx;
+}
+
+.weight-input {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.weight-field {
+  height: 96rpx;
+  background: #f9fafb;
+  border-radius: 24rpx;
+  padding: 0 32rpx;
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #1f2937;
+}
+
+.wish-field {
+  height: 160rpx;
+  background: #f9fafb;
+  border-radius: 24rpx;
+  padding: 24rpx 32rpx;
+  font-size: 28rpx;
+  color: #1f2937;
+}
+
+.submit-btn {
+  width: 100%;
+  height: 112rpx;
+  background: linear-gradient(135deg, #f43f5e, #fb7185);
+  border-radius: 32rpx;
+  color: #fff;
+  font-size: 34rpx;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  margin-top: 32rpx;
+  box-shadow: 0 16rpx 32rpx rgba(244, 63, 94, 0.3);
+}
+
+.submit-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}

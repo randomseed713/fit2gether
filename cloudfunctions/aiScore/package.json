@@ -1,0 +1,7 @@
+{
+  "name": "aiScore",
+  "version": "1.0.0",
+  "description": "AI 评分云函数",
+  "main": "index.js",
+  "dependencies": {}
+}

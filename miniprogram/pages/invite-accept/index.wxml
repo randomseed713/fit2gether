@@ -1,0 +1,75 @@
+<!-- pages/invite-accept/index.wxml -->
+<view class="invite-accept-page">
+  <!-- 输入邀请码状态 -->
+  <view wx:if="{{!inviteId}}" class="input-card">
+    <view class="input-header">
+      <view class="input-icon">💌</view>
+      <text class="input-title">接受邀请</text>
+      <text class="input-desc">请输入对方发送给你的邀请码</text>
+    </view>
+
+    <view class="input-section">
+      <input
+        class="invite-input"
+        type="text"
+        placeholder="请输入邀请码"
+        value="{{inputInviteId}}"
+        bindinput="onInviteIdInput"
+      />
+      <button class="btn-confirm" bindtap="handleConfirmInviteId">确认</button>
+    </view>
+
+    <view class="paste-section">
+      <button class="btn-paste" bindtap="pasteFromClipboard">从剪贴板粘贴</button>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view wx:elif="{{loading}}" class="error-state">
+    <text class="error-title">加载中...</text>
+  </view>
+
+  <!-- 错误状态 -->
+  <view wx:elif="{{error}}" class="error-state">
+    <view class="error-icon">❌</view>
+    <text class="error-title">{{error}}</text>
+    <button class="btn-home" bindtap="resetAndRetry">重新输入</button>
+  </view>
+
+  <!-- 邀请详情 -->
+  <view wx:else class="invite-card">
+    <image
+      class="inviter-avatar"
+      src="{{invite.inviterAvatar || '/images/default-avatar.png'}}"
+      mode="aspectFill"
+    ></image>
+
+    <text class="inviter-name">{{invite.inviterName}}</text>
+    <text class="invite-message">邀请你一起完成100天健康计划</text>
+
+    <view class="invite-info">
+      <view class="info-item">
+        <text class="info-label">邀请时间</text>
+        <text class="info-value">{{createdTime}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">剩余时间</text>
+        <text class="info-value">{{remainingTime}}</text>
+      </view>
+    </view>
+
+    <!-- 冲突提示 -->
+    <view wx:if="{{hasPartner}}" class="conflict-tip">
+      <text class="conflict-icon">⚠️</text>
+      <text class="conflict-text">你已有伴侣，接受新邀请将解除与当前伴侣的关系</text>
+    </view>
+
+    <!-- 按钮组 -->
+    <view class="btn-group">
+      <button class="btn-accept" bindtap="handleAccept">
+        {{hasPartner ? '接受并更换伴侣' : '接受邀请'}}
+      </button>
+      <button class="btn-reject" bindtap="handleReject">拒绝</button>
+    </view>
+  </view>
+</view>

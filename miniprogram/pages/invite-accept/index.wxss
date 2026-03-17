@@ -1,0 +1,220 @@
+/* pages/invite-accept/index.wxss */
+.invite-accept-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #fff1f2 0%, #f9fafb 30%);
+  padding: 48rpx 32rpx;
+}
+
+.invite-card {
+  background: #fff;
+  border-radius: 32rpx;
+  padding: 48rpx;
+  text-align: center;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.08);
+  margin-bottom: 32rpx;
+}
+
+.inviter-avatar {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  margin-bottom: 32rpx;
+  border: 4rpx solid #f43f5e;
+}
+
+.inviter-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #1f2937;
+  margin-bottom: 16rpx;
+}
+
+.invite-message {
+  font-size: 28rpx;
+  color: #6b7280;
+  line-height: 1.6;
+  margin-bottom: 32rpx;
+}
+
+.invite-info {
+  display: flex;
+  justify-content: center;
+  gap: 48rpx;
+  padding: 24rpx 0;
+  border-top: 1rpx solid #f3f4f6;
+  border-bottom: 1rpx solid #f3f4f6;
+  margin-bottom: 32rpx;
+}
+
+.info-item {
+  text-align: center;
+}
+
+.info-label {
+  font-size: 22rpx;
+  color: #9ca3af;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.info-value {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #374151;
+}
+
+/* 冲突提示 */
+.conflict-tip {
+  background: #fef3c7;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 32rpx;
+}
+
+.conflict-icon {
+  font-size: 32rpx;
+  margin-right: 12rpx;
+}
+
+.conflict-text {
+  font-size: 24rpx;
+  color: #92400e;
+  line-height: 1.5;
+}
+
+/* 按钮组 */
+.btn-group {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.btn-accept {
+  background: linear-gradient(135deg, #f43f5e 0%, #ec4899 100%);
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: bold;
+  padding: 28rpx;
+  border-radius: 16rpx;
+  border: none;
+}
+
+.btn-accept::after {
+  border: none;
+}
+
+.btn-reject {
+  background: #fff;
+  color: #6b7280;
+  font-size: 28rpx;
+  padding: 24rpx;
+  border-radius: 16rpx;
+  border: 2rpx solid #e5e7eb;
+}
+
+/* 错误状态 */
+.error-state {
+  text-align: center;
+  padding: 80rpx 48rpx;
+}
+
+.error-icon {
+  font-size: 100rpx;
+  margin-bottom: 32rpx;
+}
+
+.error-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #374151;
+  margin-bottom: 16rpx;
+}
+
+.error-desc {
+  font-size: 28rpx;
+  color: #9ca3af;
+  margin-bottom: 48rpx;
+}
+
+.btn-home {
+  background: #f43f5e;
+  color: #fff;
+  font-size: 28rpx;
+  padding: 24rpx 64rpx;
+  border-radius: 16rpx;
+  border: none;
+}
+
+/* 输入邀请码卡片 */
+.input-card {
+  background: #fff;
+  border-radius: 32rpx;
+  padding: 48rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.08);
+}
+
+.input-header {
+  text-align: center;
+  margin-bottom: 48rpx;
+}
+
+.input-icon {
+  font-size: 80rpx;
+  margin-bottom: 24rpx;
+}
+
+.input-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #1f2937;
+  margin-bottom: 16rpx;
+}
+
+.input-desc {
+  display: block;
+  font-size: 28rpx;
+  color: #9ca3af;
+}
+
+.input-section {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+.invite-input {
+  flex: 1;
+  background: #f9fafb;
+  border: 2rpx solid #e5e7eb;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  font-size: 28rpx;
+}
+
+.btn-confirm {
+  background: linear-gradient(135deg, #f43f5e 0%, #ec4899 100%);
+  color: #fff;
+  font-size: 28rpx;
+  font-weight: bold;
+  padding: 24rpx 32rpx;
+  border-radius: 16rpx;
+  border: none;
+}
+
+.btn-confirm::after {
+  border: none;
+}
+
+.paste-section {
+  text-align: center;
+}
+
+.btn-paste {
+  background: transparent;
+  color: #6b7280;
+  font-size: 26rpx;
+  padding: 16rpx 32rpx;
+  border-radius: 8rpx;
+  border: 1rpx solid #e5e7eb;
+}
