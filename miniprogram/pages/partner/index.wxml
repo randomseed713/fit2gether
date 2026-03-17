@@ -9,7 +9,7 @@
           <text class="logo-emoji">{{partnerProfile.role === 'girl' ? '❤️' : '💪'}}</text>
         </view>
         <view class="header-info">
-          <text class="header-title">{{partnerProfile.name}} 的挑战</text>
+          <text class="header-title">{{partnerProfile.role === 'girl' ? '老婆' : '老公'}}的挑战</text>
           <text class="header-day">Day {{daysPassed}} / 100</text>
         </view>
       </view>
