@@ -236,18 +236,18 @@
               </view>
 
               <view class="rule-group">
-                <view class="rule-subtitle">【减脂目标 - 女性】</view>
+                <view class="rule-subtitle">【减脂目标】（163cm/100斤）</view>
                 <view class="rule-item">
                   <text class="rule-score">50分</text>
-                  <text class="rule-desc">热量 1000-1400 大卡</text>
+                  <text class="rule-desc">热量 1000-1200 大卡（最佳）</text>
                 </view>
                 <view class="rule-item">
                   <text class="rule-score">42分</text>
-                  <text class="rule-desc">热量 1400-1600 大卡</text>
+                  <text class="rule-desc">热量 1200-1400 大卡</text>
                 </view>
                 <view class="rule-item warning">
                   <text class="rule-score">25分</text>
-                  <text class="rule-desc">热量 &lt;1000 或 &gt;1600 大卡</text>
+                  <text class="rule-desc">热量 &lt;1000 或 &gt;1400 大卡</text>
                 </view>
                 <view class="rule-item">
                   <text class="rule-score">0分</text>
@@ -256,58 +256,14 @@
               </view>
 
               <view class="rule-group">
-                <view class="rule-subtitle">【减脂目标 - 男性】</view>
+                <view class="rule-subtitle">【增重目标】（178cm/120斤）</view>
                 <view class="rule-item">
                   <text class="rule-score">50分</text>
-                  <text class="rule-desc">热量 1200-1500 大卡</text>
+                  <text class="rule-desc">三餐完成 + 热量 2300-2500 大卡（最佳）</text>
                 </view>
                 <view class="rule-item">
                   <text class="rule-score">42分</text>
-                  <text class="rule-desc">热量 1500-1800 大卡</text>
-                </view>
-                <view class="rule-item warning">
-                  <text class="rule-score">25分</text>
-                  <text class="rule-desc">热量 &lt;1200 或 &gt;1800 大卡</text>
-                </view>
-                <view class="rule-item">
-                  <text class="rule-score">0分</text>
-                  <text class="rule-desc">未记录饮食</text>
-                </view>
-              </view>
-
-              <view class="rule-group">
-                <view class="rule-subtitle">【增重目标 - 女性】</view>
-                <view class="rule-item">
-                  <text class="rule-score">50分</text>
-                  <text class="rule-desc">三餐完成 + 热量 ≥2200 大卡</text>
-                </view>
-                <view class="rule-item">
-                  <text class="rule-score">42分</text>
-                  <text class="rule-desc">三餐完成 + 热量 1800-2200 大卡</text>
-                </view>
-                <view class="rule-item">
-                  <text class="rule-score">30分</text>
-                  <text class="rule-desc">三餐完成 + 热量 &lt;1800 大卡</text>
-                </view>
-                <view class="rule-item penalty">
-                  <text class="rule-score">-15分</text>
-                  <text class="rule-desc">缺一餐</text>
-                </view>
-                <view class="rule-item penalty">
-                  <text class="rule-score">-30分</text>
-                  <text class="rule-desc">缺两餐</text>
-                </view>
-              </view>
-
-              <view class="rule-group">
-                <view class="rule-subtitle">【增重目标 - 男性】</view>
-                <view class="rule-item">
-                  <text class="rule-score">50分</text>
-                  <text class="rule-desc">三餐完成 + 热量 ≥2500 大卡</text>
-                </view>
-                <view class="rule-item">
-                  <text class="rule-score">42分</text>
-                  <text class="rule-desc">三餐完成 + 热量 2000-2500 大卡</text>
+                  <text class="rule-desc">三餐完成 + 热量 2000-2300 或 &gt;2500 大卡</text>
                 </view>
                 <view class="rule-item">
                   <text class="rule-score">30分</text>
@@ -332,21 +288,21 @@
               </view>
 
               <view class="rule-group">
-                <view class="rule-subtitle">【减脂目标】</view>
+                <view class="rule-subtitle">【减脂目标】（有氧运动：快走、跳操等）</view>
                 <view class="rule-item">
                   <text class="rule-score">25分</text>
+                  <text class="rule-desc">消耗 200-300 大卡（最佳）</text>
+                </view>
+                <view class="rule-item">
+                  <text class="rule-score">22分</text>
                   <text class="rule-desc">消耗 ≥300 大卡</text>
                 </view>
                 <view class="rule-item">
-                  <text class="rule-score">20分</text>
-                  <text class="rule-desc">消耗 200-300 大卡</text>
-                </view>
-                <view class="rule-item">
-                  <text class="rule-score">15分</text>
+                  <text class="rule-score">18分</text>
                   <text class="rule-desc">消耗 100-200 大卡</text>
                 </view>
                 <view class="rule-item">
-                  <text class="rule-score">8分</text>
+                  <text class="rule-score">10分</text>
                   <text class="rule-desc">消耗 &lt;100 大卡</text>
                 </view>
                 <view class="rule-item">
@@ -356,22 +312,22 @@
               </view>
 
               <view class="rule-group">
-                <view class="rule-subtitle">【增重目标】</view>
+                <view class="rule-subtitle">【增重目标】（力量训练）</view>
                 <view class="rule-item">
                   <text class="rule-score">25分</text>
-                  <text class="rule-desc">消耗 150-300 大卡（适度运动）</text>
+                  <text class="rule-desc">消耗 100-200 大卡（最佳，适度运动）</text>
                 </view>
                 <view class="rule-item">
                   <text class="rule-score">22分</text>
-                  <text class="rule-desc">消耗 &lt;150 大卡</text>
+                  <text class="rule-desc">消耗 &lt;100 大卡</text>
                 </view>
                 <view class="rule-item">
-                  <text class="rule-score">15分</text>
-                  <text class="rule-desc">消耗 300-500 大卡</text>
+                  <text class="rule-score">20分</text>
+                  <text class="rule-desc">消耗 200-300 大卡</text>
                 </view>
                 <view class="rule-item warning">
-                  <text class="rule-score">8分</text>
-                  <text class="rule-desc">消耗 ≥500 大卡（消耗过多）</text>
+                  <text class="rule-score">15分</text>
+                  <text class="rule-desc">消耗 ≥300 大卡（消耗过多）</text>
                 </view>
                 <view class="rule-item">
                   <text class="rule-score">18分</text>
@@ -440,7 +396,7 @@
             <view class="health-tip">
               <view class="tip-title">健康风险提示</view>
               <view class="tip-content">
-                <text>热量 &lt;1000 大卡：热量摄入过低，可能影响健康和代谢</text>
+                <text>热量 &lt;800 大卡：热量摄入过低，可能影响健康和代谢</text>
                 <text>饱腹指数 0-2：过度饥饿可能导致暴饮暴食反弹</text>
               </view>
             </view>
