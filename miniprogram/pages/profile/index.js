@@ -213,24 +213,29 @@ Page({
         }
 
         // 绘制点和标签
-        validPoints.forEach(p => {
+        validPoints.forEach((p, index) => {
           ctx.beginPath();
           ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
           ctx.fillStyle = lineColor;
           ctx.fill();
 
-          ctx.fillStyle = '#374151';
-          ctx.font = 'bold 10px sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText(p.value, p.x, p.y - 10);
+          // 只显示部分标签避免重叠
+          if (validPoints.length <= 7 || index % Math.ceil(validPoints.length / 7) === 0) {
+            ctx.fillStyle = '#374151';
+            ctx.font = 'bold 10px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(p.value, p.x, p.y - 10);
+          }
         });
 
         // 绘制日期标签
         ctx.fillStyle = '#9ca3af';
         ctx.font = '10px sans-serif';
         ctx.textAlign = 'center';
-        points.forEach(p => {
-          ctx.fillText(p.date, p.x, height - 8);
+        points.forEach((p, index) => {
+          if (points.length <= 7 || index % Math.ceil(points.length / 7) === 0) {
+            ctx.fillText(p.date, p.x, height - 8);
+          }
         });
       });
   },
@@ -312,24 +317,29 @@ Page({
         }
 
         // 绘制点和标签
-        points.forEach(p => {
+        points.forEach((p, index) => {
           ctx.beginPath();
           ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
           ctx.fillStyle = lineColor;
           ctx.fill();
 
-          ctx.fillStyle = '#374151';
-          ctx.font = 'bold 10px sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText(p.value.toString(), p.x, p.y - 10);
+          // 只显示部分标签避免重叠
+          if (points.length <= 7 || index % Math.ceil(points.length / 7) === 0) {
+            ctx.fillStyle = '#374151';
+            ctx.font = 'bold 10px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(p.value.toString(), p.x, p.y - 10);
+          }
         });
 
         // 绘制日期标签
         ctx.fillStyle = '#9ca3af';
         ctx.font = '10px sans-serif';
         ctx.textAlign = 'center';
-        points.forEach(p => {
-          ctx.fillText(p.date, p.x, height - 8);
+        points.forEach((p, index) => {
+          if (points.length <= 7 || index % Math.ceil(points.length / 7) === 0) {
+            ctx.fillText(p.date, p.x, height - 8);
+          }
         });
       });
   },
