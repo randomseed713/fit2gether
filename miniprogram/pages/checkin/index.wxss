@@ -471,3 +471,84 @@
   color: #9ca3af;
   white-space: nowrap;
 }
+
+/* Nutrition breakdown */
+.nutrition-section {
+  margin-top: 16rpx;
+  padding: 16rpx;
+  background: #fefce8;
+  border-radius: 12rpx;
+}
+
+.nutrition-summary {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  flex-wrap: wrap;
+}
+
+.nutrition-macro {
+  font-size: 22rpx;
+  font-weight: 500;
+  color: #92400e;
+}
+
+.nutrition-sep {
+  font-size: 20rpx;
+  color: #d1d5db;
+}
+
+.nutrition-toggle {
+  margin-top: 12rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: #6b7280;
+  text-decoration: underline;
+  padding: 8rpx 0;
+}
+
+.nutrition-detail {
+  margin-top: 12rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.nutrition-item {
+  padding: 12rpx;
+  background: #fff;
+  border-radius: 8rpx;
+}
+
+.nutrition-item-header {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.nutrition-item-name {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #374151;
+}
+
+.nutrition-item-serving {
+  font-size: 20rpx;
+  color: #9ca3af;
+}
+
+.nutrition-item-cal {
+  margin-left: auto;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #f43f5e;
+}
+
+.nutrition-item-macros {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  margin-top: 6rpx;
+  font-size: 20rpx;
+  color: #6b7280;
+}
