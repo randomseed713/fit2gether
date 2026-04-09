@@ -95,6 +95,7 @@
               class="meal-food-input"
               value="{{form[item.key].food}}"
               bindinput="onMealFoodInput"
+              bindblur="onMealFoodBlur"
               data-key="{{item.key}}"
               placeholder="吃了什么？"
             />
@@ -110,6 +111,35 @@
                 placeholder="大卡"
               />
               <text class="meal-calories-unit">kcal</text>
+            </view>
+            <!-- Nutrition breakdown -->
+            <view wx:if="{{form[item.key].items && form[item.key].items.length > 0}}" class="nutrition-section">
+              <view class="nutrition-summary">
+                <text class="nutrition-macro">蛋白质 {{form[item.key].totalProtein}}g</text>
+                <text class="nutrition-sep">|</text>
+                <text class="nutrition-macro">碳水 {{form[item.key].totalCarbs}}g</text>
+                <text class="nutrition-sep">|</text>
+                <text class="nutrition-macro">脂肪 {{form[item.key].totalFat}}g</text>
+              </view>
+              <view class="nutrition-toggle" bindtap="toggleNutritionDetail" data-key="{{item.key}}">
+                <text>{{expanded[item.key] ? '收起' : '展开详情'}}</text>
+              </view>
+              <view wx:if="{{expanded[item.key]}}" class="nutrition-detail">
+                <view class="nutrition-item" wx:for="{{form[item.key].items}}" wx:for-item="food" wx:key="name">
+                  <view class="nutrition-item-header">
+                    <text class="nutrition-item-name">{{food.name}}</text>
+                    <text class="nutrition-item-serving" wx:if="{{food.serving}}">({{food.serving}})</text>
+                    <text class="nutrition-item-cal">{{food.calories}} 大卡</text>
+                  </view>
+                  <view class="nutrition-item-macros">
+                    <text>蛋白质 {{food.protein}}g</text>
+                    <text class="nutrition-sep">|</text>
+                    <text>碳水 {{food.carbs}}g</text>
+                    <text class="nutrition-sep">|</text>
+                    <text>脂肪 {{food.fat}}g</text>
+                  </view>
+                </view>
+              </view>
             </view>
           </view>
         </view>
