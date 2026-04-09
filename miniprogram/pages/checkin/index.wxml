@@ -62,6 +62,35 @@
             </view>
           </view>
           <view class="meal-detail" wx:if="{{form[item.key].completed}}">
+            <!-- Image upload -->
+            <view class="meal-image-area">
+              <view
+                wx:if="{{!form[item.key].imageFileId}}"
+                class="meal-image-btn"
+                bindtap="chooseMealImage"
+                data-key="{{item.key}}"
+              >
+                <text class="meal-image-btn-icon">+</text>
+                <text class="meal-image-btn-text">拍照识别</text>
+              </view>
+              <view wx:else class="meal-image-preview-wrap">
+                <image
+                  class="meal-image-preview"
+                  src="{{form[item.key].imageFileId}}"
+                  mode="aspectFill"
+                  bindtap="chooseMealImage"
+                  data-key="{{item.key}}"
+                />
+                <view class="meal-image-retake" bindtap="chooseMealImage" data-key="{{item.key}}">
+                  <text>重拍</text>
+                </view>
+              </view>
+            </view>
+            <!-- Recognizing loading -->
+            <view wx:if="{{recognizing[item.key]}}" class="meal-recognizing">
+              <text class="meal-recognizing-text">AI 识别中...</text>
+            </view>
+            <!-- Food input -->
             <input
               class="meal-food-input"
               value="{{form[item.key].food}}"
@@ -69,6 +98,19 @@
               data-key="{{item.key}}"
               placeholder="吃了什么？"
             />
+            <!-- Calories input -->
+            <view wx:if="{{form[item.key].food || form[item.key].calories}}" class="meal-calories-row">
+              <text class="meal-calories-label">热量</text>
+              <input
+                class="meal-calories-input"
+                type="number"
+                value="{{form[item.key].calories}}"
+                bindinput="onMealCaloriesInput"
+                data-key="{{item.key}}"
+                placeholder="大卡"
+              />
+              <text class="meal-calories-unit">kcal</text>
+            </view>
           </view>
         </view>
       </view>
@@ -99,13 +141,13 @@
           />
         </view>
         <view class="detail-row">
-          <text class="detail-label">时长 (分钟)</text>
+          <text class="detail-label">热量消耗 (大卡)</text>
           <input
             class="detail-input"
             type="number"
-            value="{{form.exerciseDuration}}"
-            bindinput="onExerciseDurationInput"
-            placeholder="运动时长"
+            value="{{form.exerciseCalories}}"
+            bindinput="onExerciseCaloriesInput"
+            placeholder="消耗热量"
           />
         </view>
       </view>
