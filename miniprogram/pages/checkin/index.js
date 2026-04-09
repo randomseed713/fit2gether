@@ -138,6 +138,23 @@ Page({
     });
   },
 
+  deleteMealImage(e) {
+    const key = e.currentTarget.dataset.key;
+    const oldFileId = this.data.form[key].imageFileId;
+    if (oldFileId) {
+      wx.cloud.deleteFile({ fileList: [oldFileId] }).catch(() => {});
+    }
+    this.setData({
+      [`form.${key}.imageFileId`]: '',
+      [`form.${key}.food`]: '',
+      [`form.${key}.calories`]: 0,
+      [`form.${key}.items`]: [],
+      [`form.${key}.totalProtein`]: 0,
+      [`form.${key}.totalCarbs`]: 0,
+      [`form.${key}.totalFat`]: 0
+    });
+  },
+
   chooseMealImage(e) {
     const key = e.currentTarget.dataset.key;
     wx.chooseMedia({

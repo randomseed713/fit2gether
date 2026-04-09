@@ -81,8 +81,13 @@
                   bindtap="chooseMealImage"
                   data-key="{{item.key}}"
                 />
-                <view class="meal-image-retake" bindtap="chooseMealImage" data-key="{{item.key}}">
-                  <text>重拍</text>
+                <view class="meal-image-actions">
+                  <view class="meal-image-retake" bindtap="chooseMealImage" data-key="{{item.key}}">
+                    <text>重拍</text>
+                  </view>
+                  <view class="meal-image-delete" bindtap="deleteMealImage" data-key="{{item.key}}">
+                    <text>删除</text>
+                  </view>
                 </view>
               </view>
             </view>

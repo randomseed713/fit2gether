@@ -411,14 +411,32 @@
   border-radius: 16rpx;
 }
 
-.meal-image-retake {
+.meal-image-actions {
   position: absolute;
   bottom: 0;
   left: 0;
   width: 200rpx;
   height: 56rpx;
-  background: rgba(0, 0, 0, 0.5);
+  display: flex;
   border-radius: 0 0 16rpx 16rpx;
+  overflow: hidden;
+}
+
+.meal-image-retake {
+  flex: 1;
+  height: 56rpx;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 22rpx;
+}
+
+.meal-image-delete {
+  flex: 1;
+  height: 56rpx;
+  background: rgba(220, 38, 38, 0.7);
   display: flex;
   align-items: center;
   justify-content: center;
