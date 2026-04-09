@@ -7,12 +7,12 @@ Page({
       date: formatDate(new Date()),
       weight: 0,
       water: 0,
-      breakfast: { completed: false, food: '' },
-      lunch: { completed: false, food: '' },
-      dinner: { completed: false, food: '' },
+      breakfast: { completed: false, food: '', calories: 0, imageFileId: '' },
+      lunch: { completed: false, food: '', calories: 0, imageFileId: '' },
+      dinner: { completed: false, food: '', calories: 0, imageFileId: '' },
       exercise: false,
       exerciseDetail: '',
-      exerciseDuration: 30,
+      exerciseCalories: 0,
       satiety: 5
     },
     waterPercent: 0,
@@ -30,7 +30,8 @@ Page({
       estimatedBurn: 0,
       comment: '',
       suggestions: ''
-    }
+    },
+    recognizing: { breakfast: false, lunch: false, dinner: false }
   },
 
   onLoad() {
@@ -114,6 +115,62 @@ Page({
     });
   },
 
+  chooseMealImage(e) {
+    const key = e.currentTarget.dataset.key;
+    wx.chooseMedia({
+      count: 1,
+      mediaType: ['image'],
+      sourceType: ['album', 'camera'],
+      camera: 'back',
+      success: (res) => {
+        const tempFilePath = res.tempFiles[0].tempFilePath;
+        this.uploadAndRecognize(key, tempFilePath);
+      }
+    });
+  },
+
+  async uploadAndRecognize(key, tempFilePath) {
+    this.setData({ [`recognizing.${key}`]: true });
+
+    try {
+      const uploadRes = await wx.cloud.uploadFile({
+        cloudPath: `meal-images/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`,
+        filePath: tempFilePath
+      });
+
+      const fileID = uploadRes.fileID;
+      this.setData({ [`form.${key}.imageFileId`]: fileID });
+
+      const recognizeRes = await wx.cloud.callFunction({
+        name: 'aiMealRecognize',
+        data: { fileID }
+      });
+
+      if (recognizeRes.result && recognizeRes.result.success) {
+        const { food, calories } = recognizeRes.result.data;
+        this.setData({
+          [`form.${key}.food`]: food,
+          [`form.${key}.calories`]: calories
+        });
+      } else {
+        console.error('AI recognition failed:', recognizeRes.result?.error);
+        wx.showToast({ title: '识别失败，请手动输入', icon: 'none' });
+      }
+    } catch (err) {
+      console.error('Upload or recognition error:', err);
+      wx.showToast({ title: '识别失败，请手动输入', icon: 'none' });
+    } finally {
+      this.setData({ [`recognizing.${key}`]: false });
+    }
+  },
+
+  onMealCaloriesInput(e) {
+    const key = e.currentTarget.dataset.key;
+    this.setData({
+      [`form.${key}.calories`]: parseInt(e.detail.value) || 0
+    });
+  },
+
   toggleExercise() {
     this.setData({
       'form.exercise': !this.data.form.exercise
@@ -126,9 +183,9 @@ Page({
     });
   },
 
-  onExerciseDurationInput(e) {
+  onExerciseCaloriesInput(e) {
     this.setData({
-      'form.exerciseDuration': parseInt(e.detail.value) || 0
+      'form.exerciseCalories': parseInt(e.detail.value) || 0
     });
   },
 
@@ -188,7 +245,7 @@ Page({
         dinner: form.dinner,
         exercise: !!form.exercise,
         exerciseDetail: form.exerciseDetail || '',
-        exerciseDuration: parseInt(form.exerciseDuration) || 0,
+        exerciseCalories: parseInt(form.exerciseCalories) || 0,
         satiety: parseFloat(form.satiety) || 0
       };
 
