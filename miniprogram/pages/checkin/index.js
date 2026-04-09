@@ -193,7 +193,7 @@ Page({
 
       const recognizeRes = await wx.cloud.callFunction({
         name: 'aiMealRecognize',
-         { fileID }
+        data: { fileID }
       });
 
       if (recognizeRes.result && recognizeRes.result.success) {
