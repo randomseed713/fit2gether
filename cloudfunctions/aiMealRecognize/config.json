@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "openapi": []
+  },
+  "envVariables": {
+    "DASHSCOPE_API_KEY": "sk-a70fcedd33cb4504b8375d999ac49a5c"
+  },
+  "triggers": [],
+  "timeout": 30
+}
