@@ -1,28 +1,28 @@
-# Calorie Calculation Optimization Design
+# 卡路里计算功能优化设计
 
-Reference: [calorie-detective v1.0.2](https://github.com/openclaw/skills/blob/main/skills/aaa2531349/calorie/)
+参考: [calorie-detective v1.0.2](https://github.com/openclaw/skills/blob/main/skills/aaa2531349/calorie/)
 
-## Overview
+## 概述
 
-Enhance the calorie calculation system with detailed per-food nutrition breakdown, macronutrient tracking (protein/carbs/fat), a local food nutrition database for fallback/validation, and improved AI scoring with nutrition-aware suggestions.
+增强卡路里计算系统，支持每种食物的详细营养分解、宏量营养素追踪（蛋白质/碳水/脂肪）、本地食物营养数据库兜底/校验，以及基于营养数据的 AI 评分建议优化。
 
-## 1. Data Model Changes
+## 1. 数据模型变更
 
-### Meal structure (per meal: breakfast/lunch/dinner)
+### 每餐数据结构（breakfast/lunch/dinner）
 
-Current:
+当前:
 ```js
 { completed: boolean, food: string, calories: number, imageFileId: string }
 ```
 
-New (backward-compatible, new fields are additive):
+新增（向后兼容，新字段为增量添加）:
 ```js
 {
   completed: boolean,
-  food: string,               // "米饭、红烧肉、青菜" (unchanged)
-  calories: number,           // total calories (unchanged)
-  imageFileId: string,        // (unchanged)
-  items: [                    // NEW: per-food breakdown
+  food: string,               // "米饭、红烧肉、青菜"（不变）
+  calories: number,           // 总热量（不变）
+  imageFileId: string,        // （不变）
+  items: [                    // 新增：每种食物的详细分解
     {
       name: string,           // "米饭"
       calories: number,       // 195
@@ -32,19 +32,19 @@ New (backward-compatible, new fields are additive):
       serving: string         // "1碗(150g)"
     }
   ],
-  totalProtein: number,       // NEW: meal total protein (g)
-  totalCarbs: number,         // NEW: meal total carbs (g)
-  totalFat: number            // NEW: meal total fat (g)
+  totalProtein: number,       // 新增：本餐总蛋白质 (g)
+  totalCarbs: number,         // 新增：本餐总碳水 (g)
+  totalFat: number            // 新增：本餐总脂肪 (g)
 }
 ```
 
-Legacy records without `items` field continue to work - UI falls back to showing only total calories.
+旧记录没有 `items` 字段时，UI 回退到只显示总热量（与当前行为一致）。
 
-## 2. Cloud Function: aiMealRecognize
+## 2. 云函数：aiMealRecognize 增强
 
-### Prompt change
+### Prompt 变更
 
-Replace current prompt (returns `{food, calories}`) with a detailed prompt requesting per-food nutrition breakdown:
+将当前返回 `{food, calories}` 的 prompt 替换为请求每种食物详细营养分解的 prompt：
 
 ```
 你是一位专业营养师。请识别图片中的食物，估算每种食物的营养数据。
@@ -62,34 +62,34 @@ Replace current prompt (returns `{food, calories}`) with a detailed prompt reque
 只返回 JSON，不要返回其他内容。
 ```
 
-### Return structure change
+### 返回结构变更
 
 ```js
 {
   success: true,
    {
-    food: "米饭、红烧肉、青菜",     // backward-compatible
-    calories: 445,                   // backward-compatible
-    items: [                         // NEW
+    food: "米饭、红烧肉、青菜",     // 向后兼容
+    calories: 445,                   // 向后兼容
+    items: [                         // 新增
       { name: "米饭", calories: 195, protein: 4.1, carbs: 42, fat: 0.5, serving: "1碗(150g)" },
       ...
     ],
-    totalProtein: 30.1,              // NEW
-    totalCarbs: 47,                  // NEW
-    totalFat: 15.5                   // NEW
+    totalProtein: 30.1,              // 新增
+    totalCarbs: 47,                  // 新增
+    totalFat: 15.5                   // 新增
   }
 }
 ```
 
-The `food` field is derived by joining all item names with Chinese comma. The `calories` field equals `totalCalories`. This ensures backward compatibility with existing consumers.
+`food` 字段由所有食物名称用顿号连接生成。`calories` 字段等于 `totalCalories`。确保与现有调用方的向后兼容。
 
-## 3. Local Food Nutrition Database
+## 3. 本地食物营养数据库
 
-### New file: `miniprogram/utils/nutrition-db.js`
+### 新建文件：`miniprogram/utils/nutrition-db.js`
 
-Port data and logic from calorie-detective's `calorie_calculator.py`:
+从 calorie-detective 的 `calorie_calculator.py` 移植数据和逻辑：
 
-**Data** - `COMMON_FOODS` dictionary (per 100g), directly from the Python source:
+**数据** - `COMMON_FOODS` 字典（每 100g），直接来自 Python 源码：
 ```js
 const COMMON_FOODS = {
   '米饭': { calories: 130, protein: 2.7, carbs: 28, fat: 0.3 },
@@ -110,132 +110,132 @@ const COMMON_FOODS = {
 };
 ```
 
-**Functions** - ported from `NutritionCalculator` class:
+**函数** - 从 `NutritionCalculator` 类移植：
 
 ```js
-// Fuzzy match food name against database
-// Exact match first, then substring match, then default estimate
-findFood(name) → { calories, protein, carbs, fat } | null
+// 模糊匹配食物名称
+// 优先精确匹配，其次子串匹配，最后返回默认估算值
+findFood(name) -> { calories, protein, carbs, fat } | null
 
-// Parse Chinese serving descriptions to multiplier (vs 100g base)
-// "1碗" → 1.5, "1盘" → 2.0, "1个" → 1.0, "100克" → 1.0
-parseServing(serving) → number
+// 解析中文份量描述为倍数（基于 100g）
+// "1碗" -> 1.5, "1盘" -> 2.0, "1个" -> 1.0, "100克" -> 1.0
+parseServing(serving) -> number
 
-// Calculate nutrition for a single food with serving
-calculateNutrition(foodName, serving) → { calories, protein, carbs, fat }
+// 计算单个食物的营养数据（含份量）
+calculateNutrition(foodName, serving) -> { calories, protein, carbs, fat }
 
-// Calculate nutrition for a full meal (multiple foods)
-calculateMeal(foods: [{name, serving}]) → { items: [...], totalCalories, totalProtein, totalCarbs, totalFat }
+// 计算整餐的营养数据（多种食物）
+calculateMeal(foods: [{name, serving}]) -> { items: [...], totalCalories, totalProtein, totalCarbs, totalFat }
 ```
 
-**Usage scenarios:**
-1. AI recognition fails → user manually inputs food name → local DB estimates nutrition
-2. AI returns data but no items breakdown → local DB provides fallback breakdown
+**使用场景：**
+1. AI 识别失败 -> 用户手动输入食物名称 -> 本地数据库估算营养数据
+2. AI 返回数据但没有 items 分解 -> 本地数据库提供兜底分解
 
-## 4. Frontend: Checkin Page UI
+## 4. 前端：打卡页 UI 变更
 
-### Per-meal card enhancement
+### 每餐卡片增强
 
-Below the existing food name and calorie inputs, add a collapsible nutrition breakdown section.
+在现有食物名称和热量输入下方，新增可折叠的营养分解区域。
 
-**Collapsed state (default):**
-- One-line macros summary: `蛋白质 30.1g | 碳水 47g | 脂肪 15.5g`
-- Expand toggle: `[展开详情]`
-- Only visible when `items` array exists and is non-empty
+**收起状态（默认）：**
+- 一行宏量营养素摘要：`蛋白质 30.1g | 碳水 47g | 脂肪 15.5g`
+- 展开按钮：`[展开详情]`
+- 仅在 `items` 数组存在且非空时显示
 
-**Expanded state:**
-- Each food item as a row: name, serving, calories
-- Below each: protein/carbs/fat in smaller text
-- Collapse toggle: `[收起]`
+**展开状态：**
+- 每种食物一行：名称、份量、热量
+- 下方小字：蛋白质/碳水/脂肪
+- 收起按钮：`[收起]`
 
-**Fallback behavior:**
-- No `items` data (legacy records, manual input without DB match): only show total calories, no expand button
-- Manual food input with local DB match: show estimated breakdown, label as "估算值"
+**兜底行为：**
+- 没有 `items` 数据（旧记录、无匹配的手动输入）：只显示总热量，不显示展开按钮
+- 手动输入食物名称且本地数据库匹配成功：显示估算分解，标注"估算值"
 
-### Data flow change in `uploadAndRecognize()`
+### `uploadAndRecognize()` 数据流变更
 
-Currently sets `food` and `calories` from AI response. Updated to also set `items`, `totalProtein`, `totalCarbs`, `totalFat`.
+当前设置 `food` 和 `calories`。更新后同时设置 `items`、`totalProtein`、`totalCarbs`、`totalFat`。
 
-### New handler for manual food input fallback
+### 手动输入兜底处理
 
-When user types food name manually and no AI recognition was done, on blur/submit attempt local DB lookup via `nutrition-db.js` to populate estimated nutrition data.
+用户手动输入食物名称且未经过 AI 识别时，在失焦/提交时通过 `nutrition-db.js` 查找本地数据库，填充估算营养数据。
 
-## 5. Cloud Function: aiScore Enhancement
+## 5. 云函数：aiScore 增强
 
-### Input data change
+### 输入数据变更
 
-Pass per-meal `items` and macros to the scoring prompt. The prompt section for each meal changes from:
+将每餐的 `items` 和宏量营养素传递给评分 prompt。每餐的 prompt 描述从：
 
 ```
 - 早餐：已完成，米饭、鸡蛋，约300大卡
 ```
 
-to:
+变为：
 
 ```
 - 早餐：已完成，米饭(1碗150g, 195大卡)、鸡蛋(1个, 155大卡)，共350大卡
   蛋白质 15.7g | 碳水 29.1g | 脂肪 11.3g
 ```
 
-### Prompt addition
+### Prompt 新增内容
 
-Add a section to the scoring prompt instructing AI to analyze macronutrient balance and provide targeted suggestions (e.g., "protein too low, add eggs/chicken breast").
+新增一段指导 AI 分析宏量营养素平衡并给出针对性建议（如"蛋白质摄入偏低，建议增加鸡蛋/鸡胸肉"）。
 
-### Return structure change
+### 返回结构变更
 
-Add macros totals to the score object:
+在 score 对象中新增宏量营养素汇总：
 
 ```js
 {
   total: 85,
   estimatedIntake: 1200,
   estimatedBurn: 250,
-  totalProtein: 65.2,       // NEW
-  totalCarbs: 120,           // NEW
-  totalFat: 35.5,            // NEW
+  totalProtein: 65.2,       // 新增
+  totalCarbs: 120,           // 新增
+  totalFat: 35.5,            // 新增
   comment: "...",
   suggestions: "..."
 }
 ```
 
-The scoring rubric (60+20+20 point structure) remains unchanged. The enhancement is in the quality and specificity of AI comments and suggestions.
+评分标准（60+20+20 分值结构）保持不变。增强的是 AI 评语和建议的质量和针对性。
 
-## 6. Score Modal & Home Page
+## 6. 评分弹窗和首页展示
 
-### score-modal component
+### score-modal 组件
 
-Add a macros summary row below the existing intake/burn display:
+在现有"预估摄入/预估消耗"下方新增宏量营养素摘要行：
 
 ```
 预估摄入: 1200 大卡  |  预估消耗: 250 大卡
-蛋白质 65.2g  |  碳水 120g  |  脂肪 35.5g     ← NEW
+蛋白质 65.2g  |  碳水 120g  |  脂肪 35.5g     <- 新增
 ```
 
-Component properties update: add `totalProtein`, `totalCarbs`, `totalFat` to the `score` object schema.
+组件属性更新：在 `score` 对象中新增 `totalProtein`、`totalCarbs`、`totalFat`。
 
-### home page
+### 首页
 
-In the AI score section's data overview, add the same macros summary row, consistent with the score-modal display.
+在 AI 评分区域的数据概览中，新增同样的宏量营养素摘要行，与 score-modal 保持一致。
 
-## 7. Files to Change
+## 7. 需要变更的文件
 
-| File | Change |
-|------|--------|
-| `cloudfunctions/aiMealRecognize/index.js` | Enhanced prompt, richer return structure |
-| `cloudfunctions/aiScore/index.js` | Enhanced prompt with macros, return macros in score |
-| `miniprogram/utils/nutrition-db.js` | **NEW** - local food database + calculation functions |
-| `miniprogram/pages/checkin/index.js` | Handle new data fields, manual input fallback, expand/collapse state |
-| `miniprogram/pages/checkin/index.wxml` | Nutrition breakdown UI, expand/collapse toggle |
-| `miniprogram/pages/checkin/index.wxss` | Styles for nutrition breakdown section |
-| `miniprogram/components/score-modal/index.js` | Accept macros in score property |
-| `miniprogram/components/score-modal/index.wxml` | Display macros summary row |
-| `miniprogram/pages/home/index.wxml` | Display macros summary in score section |
-| `miniprogram/pages/checkin/index.js` (normalizeMeal) | Handle `items`, `totalProtein`, `totalCarbs`, `totalFat` in legacy normalization |
+| 文件 | 变更内容 |
+|------|----------|
+| `cloudfunctions/aiMealRecognize/index.js` | 增强 prompt，丰富返回结构 |
+| `cloudfunctions/aiScore/index.js` | 增强 prompt 含宏量营养素，返回值新增宏量数据 |
+| `miniprogram/utils/nutrition-db.js` | **新建** - 本地食物数据库 + 计算函数 |
+| `miniprogram/pages/checkin/index.js` | 处理新数据字段、手动输入兜底、展开/收起状态 |
+| `miniprogram/pages/checkin/index.wxml` | 营养分解 UI、展开/收起切换 |
+| `miniprogram/pages/checkin/index.wxss` | 营养分解区域样式 |
+| `miniprogram/components/score-modal/index.js` | 接受 score 属性中的宏量数据 |
+| `miniprogram/components/score-modal/index.wxml` | 显示宏量营养素摘要行 |
+| `miniprogram/pages/home/index.wxml` | 评分区域显示宏量营养素摘要 |
+| `miniprogram/pages/checkin/index.js` (normalizeMeal) | 处理 `items`、`totalProtein`、`totalCarbs`、`totalFat` 的旧数据兼容 |
 
-## 8. Backward Compatibility
+## 8. 向后兼容性
 
-- All new fields are additive; existing data continues to work
-- `food` and `calories` fields preserved in their original form
-- `normalizeMeal()` in checkin page defaults new fields to empty/zero
-- UI conditionally renders nutrition breakdown only when `items` exists
-- aiScore prompt gracefully handles missing macros data (falls back to current behavior)
+- 所有新字段为增量添加；现有数据继续正常工作
+- `food` 和 `calories` 字段保持原始格式不变
+- 打卡页的 `normalizeMeal()` 为新字段设置默认值（空数组/零）
+- UI 仅在 `items` 存在时才渲染营养分解
+- aiScore prompt 优雅处理缺失的宏量数据（回退到当前行为）
