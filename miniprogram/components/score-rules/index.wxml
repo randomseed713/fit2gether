@@ -20,22 +20,22 @@
           ＜view class="rule-section"＞
           ＜view class="rule-header"＞
             ＜text class="rule-emoji"＞🍽️＜/text＞
-            ＜text class="rule-title"＞饮食完成度和热量（50分）＜/text＞
+            ＜text class="rule-title"＞饮食完成度和热量（60分）＜/text＞
           ＜/view＞
 
           ＜view class="rule-group"＞
             ＜view class="rule-subtitle"＞【减脂目标】（163cm/100斤）＜/view＞
             ＜view class="rule-item"＞
-              ＜text class="rule-score"＞50分＜/text＞
-              ＜text class="rule-desc"＞热量 1000-1200 大卡（最佳）＜/text＞
+              ＜text class="rule-score"＞60分＜/text＞
+              ＜text class="rule-desc"＞热量 800-1000 大卡（最佳）＜/text＞
             ＜/view＞
             ＜view class="rule-item"＞
-              ＜text class="rule-score"＞42分＜/text＞
-              ＜text class="rule-desc"＞热量 1200-1400 大卡＜/text＞
+              ＜text class="rule-score"＞50分＜/text＞
+              ＜text class="rule-desc"＞热量 1000-1200 大卡＜/text＞
             ＜/view＞
             ＜view class="rule-item warning"＞
-              ＜text class="rule-score"＞25分＜/text＞
-              ＜text class="rule-desc"＞热量 ＜1000 或 ＞1400 大卡＜/text＞
+              ＜text class="rule-score"＞30分＜/text＞
+              ＜text class="rule-desc"＞热量 ＜800 或 ＞1200 大卡＜/text＞
             ＜/view＞
             ＜view class="rule-item"＞
               ＜text class="rule-score"＞0分＜/text＞
@@ -46,23 +46,23 @@
           ＜view class="rule-group"＞
             ＜view class="rule-subtitle"＞【增重目标】（178cm/120斤）＜/view＞
             ＜view class="rule-item"＞
-              ＜text class="rule-score"＞50分＜/text＞
+              ＜text class="rule-score"＞60分＜/text＞
               ＜text class="rule-desc"＞三餐完成 + 热量 2300-2500 大卡（最佳）＜/text＞
             ＜/view＞
             ＜view class="rule-item"＞
-              ＜text class="rule-score"＞42分＜/text＞
+              ＜text class="rule-score"＞50分＜/text＞
               ＜text class="rule-desc"＞三餐完成 + 热量 2000-2300 或 ＞2500 大卡＜/text＞
             ＜/view＞
             ＜view class="rule-item"＞
-              ＜text class="rule-score"＞30分＜/text＞
+              ＜text class="rule-score"＞36分＜/text＞
               ＜text class="rule-desc"＞三餐完成 + 热量 ＜2000 大卡＜/text＞
             ＜/view＞
             ＜view class="rule-item penalty"＞
-              ＜text class="rule-score"＞-15分＜/text＞
+              ＜text class="rule-score"＞-18分＜/text＞
               ＜text class="rule-desc"＞缺一餐＜/text＞
             ＜/view＞
             ＜view class="rule-item penalty"＞
-              ＜text class="rule-score"＞-30分＜/text＞
+              ＜text class="rule-score"＞-36分＜/text＞
               ＜text class="rule-desc"＞缺两餐＜/text＞
             ＜/view＞
           ＜/view＞
@@ -72,25 +72,25 @@
         ＜view class="rule-section"＞
           ＜view class="rule-header"＞
             ＜text class="rule-emoji"＞🏃＜/text＞
-            ＜text class="rule-title"＞运动情况和热量消耗（25分）＜/text＞
+            ＜text class="rule-title"＞运动情况和热量消耗（20分）＜/text＞
           ＜/view＞
 
           ＜view class="rule-group"＞
             ＜view class="rule-subtitle"＞【减脂目标】（有氧运动：快走、跳操等）＜/view＞
             ＜view class="rule-item"＞
-              ＜text class="rule-score"＞25分＜/text＞
+              ＜text class="rule-score"＞20分＜/text＞
               ＜text class="rule-desc"＞消耗 200-300 大卡（最佳）＜/text＞
             ＜/view＞
             ＜view class="rule-item"＞
-              ＜text class="rule-score"＞22分＜/text＞
+              ＜text class="rule-score"＞18分＜/text＞
               ＜text class="rule-desc"＞消耗 ≥300 大卡＜/text＞
             ＜/view＞
             ＜view class="rule-item"＞
-              ＜text class="rule-score"＞18分＜/text＞
+              ＜text class="rule-score"＞14分＜/text＞
               ＜text class="rule-desc"＞消耗 100-200 大卡＜/text＞
             ＜/view＞
             ＜view class="rule-item"＞
-              ＜text class="rule-score"＞10分＜/text＞
+              ＜text class="rule-score"＞8分＜/text＞
               ＜text class="rule-desc"＞消耗 ＜100 大卡＜/text＞
             ＜/view＞
             ＜view class="rule-item"＞
@@ -102,23 +102,23 @@
           ＜view class="rule-group"＞
             ＜view class="rule-subtitle"＞【增重目标】（力量训练）＜/view＞
             ＜view class="rule-item"＞
-              ＜text class="rule-score"＞25分＜/text＞
+              ＜text class="rule-score"＞20分＜/text＞
               ＜text class="rule-desc"＞消耗 100-200 大卡（最佳，适度运动）＜/text＞
             ＜/view＞
             ＜view class="rule-item"＞
-              ＜text class="rule-score"＞22分＜/text＞
+              ＜text class="rule-score"＞18分＜/text＞
               ＜text class="rule-desc"＞消耗 ＜100 大卡＜/text＞
             ＜/view＞
             ＜view class="rule-item"＞
-              ＜text class="rule-score"＞20分＜/text＞
+              ＜text class="rule-score"＞16分＜/text＞
               ＜text class="rule-desc"＞消耗 200-300 大卡＜/text＞
             ＜/view＞
             ＜view class="rule-item warning"＞
-              ＜text class="rule-score"＞15分＜/text＞
+              ＜text class="rule-score"＞12分＜/text＞
               ＜text class="rule-desc"＞消耗 ≥300 大卡（消耗过多）＜/text＞
             ＜/view＞
             ＜view class="rule-item"＞
-              ＜text class="rule-score"＞18分＜/text＞
+              ＜text class="rule-score"＞14分＜/text＞
               ＜text class="rule-desc"＞未运动＜/text＞
             ＜/view＞
           ＜/view＞
@@ -128,29 +128,29 @@
         ＜view class="rule-section"＞
           ＜view class="rule-header"＞
             ＜text class="rule-emoji"＞📊＜/text＞
-            ＜text class="rule-title"＞饱腹指数（25分）＜/text＞
+            ＜text class="rule-title"＞饱腹指数（20分）＜/text＞
           ＜/view＞
 
           ＜view class="rule-group"＞
             ＜view class="rule-subtitle"＞【减脂目标】（适度饥饿为佳）＜/view＞
             ＜view class="rule-item"＞
-              ＜text class="rule-score"＞25分＜/text＞
+              ＜text class="rule-score"＞20分＜/text＞
               ＜text class="rule-desc"＞指数 3-4（轻微饥饿，控制得当）＜/text＞
             ＜/view＞
             ＜view class="rule-item"＞
-              ＜text class="rule-score"＞20分＜/text＞
+              ＜text class="rule-score"＞16分＜/text＞
               ＜text class="rule-desc"＞指数 5-6（适中）＜/text＞
             ＜/view＞
             ＜view class="rule-item warning"＞
-              ＜text class="rule-score"＞15分＜/text＞
+              ＜text class="rule-score"＞12分＜/text＞
               ＜text class="rule-desc"＞指数 0-2（过度饥饿，有反弹风险）＜/text＞
             ＜/view＞
             ＜view class="rule-item"＞
-              ＜text class="rule-score"＞10分＜/text＞
+              ＜text class="rule-score"＞8分＜/text＞
               ＜text class="rule-desc"＞指数 7-8＜/text＞
             ＜/view＞
             ＜view class="rule-item"＞
-              ＜text class="rule-score"＞5分＜/text＞
+              ＜text class="rule-score"＞4分＜/text＞
               ＜text class="rule-desc"＞指数 9-10＜/text＞
             ＜/view＞
           ＜/view＞
@@ -158,23 +158,23 @@
           ＜view class="rule-group"＞
             ＜view class="rule-subtitle"＞【增重目标】（高饱腹为佳）＜/view＞
             ＜view class="rule-item"＞
-              ＜text class="rule-score"＞25分＜/text＞
+              ＜text class="rule-score"＞20分＜/text＞
               ＜text class="rule-desc"＞指数 8-10＜/text＞
             ＜/view＞
             ＜view class="rule-item"＞
-              ＜text class="rule-score"＞20分＜/text＞
+              ＜text class="rule-score"＞16分＜/text＞
               ＜text class="rule-desc"＞指数 6-7＜/text＞
             ＜/view＞
             ＜view class="rule-item"＞
-              ＜text class="rule-score"＞15分＜/text＞
+              ＜text class="rule-score"＞12分＜/text＞
               ＜text class="rule-desc"＞指数 5＜/text＞
             ＜/view＞
             ＜view class="rule-item"＞
-              ＜text class="rule-score"＞10分＜/text＞
+              ＜text class="rule-score"＞8分＜/text＞
               ＜text class="rule-desc"＞指数 3-4＜/text＞
             ＜/view＞
             ＜view class="rule-item"＞
-              ＜text class="rule-score"＞5分＜/text＞
+              ＜text class="rule-score"＞4分＜/text＞
               ＜text class="rule-desc"＞指数 0-2＜/text＞
             ＜/view＞
           ＜/view＞

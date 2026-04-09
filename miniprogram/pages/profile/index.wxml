@@ -47,6 +47,7 @@
       checkedDates="{{checkedDates}}"
       selectedDate="{{selectedDate}}"
       bindselect="onCalendarSelect"
+      bindmonthChange="onMonthChange"
     />
 
     <!-- 打卡详情 -->
@@ -62,7 +63,7 @@
         </view>
         <view class="detail-item">
           <text class="detail-emoji">🏋️</text>
-          <text class="detail-text">运动: {{selectedCheckin.exercise ? selectedCheckin.exerciseDetail + ' (' + selectedCheckin.exerciseDuration + 'min)' : '未完成'}}</text>
+          <text class="detail-text">运动: {{selectedCheckin.exercise ? selectedCheckin.exerciseDetail + ' (消耗' + selectedCheckin.exerciseCalories + '大卡)' : '未完成'}}</text>
         </view>
         <view class="detail-item">
           <text class="detail-emoji">📊</text>

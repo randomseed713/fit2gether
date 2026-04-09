@@ -17,6 +17,8 @@ Page({
     selectedCheckin: null,
     chartData: [],
     satietyChartData: [],
+    chartYear: new Date().getFullYear(),
+    chartMonth: new Date().getMonth() + 1,
     meals: [
       { key: 'breakfast', label: '早餐', shortLabel: '早' },
       { key: 'lunch', label: '午餐', shortLabel: '午' },
@@ -112,10 +114,10 @@ Page({
   },
 
   drawCharts() {
-    const { allCheckins, profile } = this.data;
-    // 使用全部数据（最多100天）
-    const chartData = this.generateChartData(allCheckins, 100);
-    const satietyChartData = this.generateSatietyChartData(allCheckins, 100);
+    const { allCheckins, profile, chartYear, chartMonth } = this.data;
+    // 根据选中的年月过滤数据
+    const chartData = this.generateChartData(allCheckins, chartYear, chartMonth);
+    const satietyChartData = this.generateSatietyChartData(allCheckins, chartYear, chartMonth);
 
     this.setData({ chartData, satietyChartData });
 
@@ -123,6 +125,13 @@ Page({
       this.drawWeightChart(chartData, profile.role);
       this.drawSatietyChart(satietyChartData);
     }, 100);
+  },
+
+  onMonthChange(e) {
+    const { year, month } = e.detail;
+    this.setData({ chartYear: year, chartMonth: month }, () => {
+      this.drawCharts();
+    });
   },
 
   drawWeightChart(data, role) {
@@ -344,18 +353,21 @@ Page({
       });
   },
 
-  generateChartData(allCheckins, range) {
-    // 取指定范围数据
-    const recentCheckins = allCheckins.slice(0, range).reverse();
+  generateChartData(allCheckins, year, month) {
+    // 按年月过滤数据
+    const monthCheckins = allCheckins.filter(c => {
+      const d = new Date(c.date);
+      return d.getFullYear() === year && d.getMonth() + 1 === month;
+    }).reverse();
 
     // 计算体重范围
-    const weights = recentCheckins.map(c => c.weight).filter(w => w);
+    const weights = monthCheckins.map(c => c.weight).filter(w => w);
     if (weights.length === 0) return [];
     const minWeight = Math.min(...weights) - 1;
     const maxWeight = Math.max(...weights) + 1;
     const rangeWeight = maxWeight - minWeight || 1;
 
-    return recentCheckins.map(c => {
+    return monthCheckins.map(c => {
       const date = new Date(c.date);
       return {
         date: c.date,
@@ -366,19 +378,20 @@ Page({
     });
   },
 
-  generateSatietyChartData(allCheckins, range) {
-    // 取指定范围数据
-    const recentCheckins = allCheckins.slice(0, range).reverse();
+  generateSatietyChartData(allCheckins, year, month) {
+    // 按年月过滤数据
+    const monthCheckins = allCheckins.filter(c => {
+      const d = new Date(c.date);
+      return d.getFullYear() === year && d.getMonth() + 1 === month;
+    }).reverse();
 
-    // 饱腹感范围 0-10
-    return recentCheckins.map(c => {
+    return monthCheckins.map(c => {
       const date = new Date(c.date);
       const satiety = c.satiety || 0;
       return {
         date: c.date,
         shortDate: `${date.getMonth() + 1}/${date.getDate()}`,
         satiety: satiety,
-        // 饱腹感0-10，映射到20%-100%的高度
         height: satiety ? satiety * 8 + 20 : 10
       };
     });

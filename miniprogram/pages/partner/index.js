@@ -37,6 +37,8 @@ Page({
     selectedDateDisplay: '',
     selectedCheckin: null,
     weightTrend: [],
+    chartYear: new Date().getFullYear(),
+    chartMonth: new Date().getMonth() + 1,
     meals: [
       { key: 'breakfast', label: '早餐', shortLabel: '早' },
       { key: 'lunch', label: '午餐', shortLabel: '午' },
@@ -191,20 +193,24 @@ Page({
   },
 
   calculateTrend() {
-    const { allPartnerCheckins } = this.data;
+    const { allPartnerCheckins, chartYear, chartMonth } = this.data;
     if (!allPartnerCheckins || allPartnerCheckins.length === 0) {
       this.setData({ weightTrend: [], satietyTrend: [] });
       return;
     }
 
-    // 使用全部数据（最多100天）
-    const recentCheckins = allPartnerCheckins.slice(0, 100).reverse();
-    if (recentCheckins.length === 0) {
+    // 按年月过滤数据
+    const monthCheckins = allPartnerCheckins.filter(c => {
+      const d = new Date(c.date);
+      return d.getFullYear() === chartYear && d.getMonth() + 1 === chartMonth;
+    }).reverse();
+
+    if (monthCheckins.length === 0) {
       this.setData({ weightTrend: [], satietyTrend: [] });
       return;
     }
 
-    const weightTrend = recentCheckins.map(c => {
+    const weightTrend = monthCheckins.map(c => {
       const date = new Date(c.date);
       const day = `${date.getMonth() + 1}/${date.getDate()}`;
       return {
@@ -216,6 +222,14 @@ Page({
     });
 
     this.setData({ weightTrend });
+  },
+
+  onMonthChange(e) {
+    const { year, month } = e.detail;
+    this.setData({ chartYear: year, chartMonth: month }, () => {
+      this.calculateTrend();
+      this.drawCharts();
+    });
   },
 
   drawCharts() {
