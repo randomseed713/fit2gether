@@ -57,6 +57,11 @@ exports.main = async (event, context) => {
       const status = meal?.completed ? '已完成' : '未完成';
       if (!meal?.completed) return `- ${label}：${status}`;
 
+      // Completed but no food recorded - treat as no data
+      if (!meal?.food && !meal?.calories) {
+        return `- ${label}：已打卡但未记录具体食物（不要估算此餐热量）`;
+      }
+
       const food = meal?.food || '未记录';
       const cal = meal?.calories ? `，共${meal.calories}大卡` : '';
 
@@ -169,6 +174,8 @@ ${dinnerLine}
 以下情况必须在建议中明确提醒：
 • 热量 <800 大卡：热量摄入过低，可能影响健康和代谢，建议适当增加营养摄入
 • 饱腹指数 0-2：过度饥饿状态，可能导致暴饮暴食反弹，建议适当加餐
+
+【重要】如果某餐标记为"未记录具体食物"，不要猜测或编造该餐的热量和食物内容。estimatedIntake 只计算有实际数据的餐次。
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 【宏量营养素分析】
