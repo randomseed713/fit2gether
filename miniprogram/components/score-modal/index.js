@@ -11,6 +11,9 @@ Component({
         total: 0,
         estimatedIntake: 0,
         estimatedBurn: 0,
+        totalProtein: 0,
+        totalCarbs: 0,
+        totalFat: 0,
         comment: '',
         suggestions: ''
       }

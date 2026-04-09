@@ -182,3 +182,23 @@
 .confirm-btn::after {
   border: none;
 }
+
+/* Macros summary row */
+.macros-row {
+  justify-content: center;
+  gap: 12rpx;
+  margin-top: 8rpx;
+  padding-top: 8rpx;
+  border-top: 1rpx solid #f3f4f6;
+}
+
+.macros-label {
+  font-size: 24rpx;
+  font-weight: 500;
+  color: #92400e;
+}
+
+.macros-sep {
+  font-size: 20rpx;
+  color: #d1d5db;
+}

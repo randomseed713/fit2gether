@@ -29,6 +29,13 @@
           <text class="data-label">估算消耗</text>
           <text class="data-value">{{score.estimatedBurn}} 大卡</text>
         </view>
+        <view class="data-row macros-row" wx:if="{{score.totalProtein || score.totalCarbs || score.totalFat}}">
+          <text class="macros-label">蛋白质 {{score.totalProtein}}g</text>
+          <text class="macros-sep">|</text>
+          <text class="macros-label">碳水 {{score.totalCarbs}}g</text>
+          <text class="macros-sep">|</text>
+          <text class="macros-label">脂肪 {{score.totalFat}}g</text>
+        </view>
       </view>
 
       <!-- 评语 -->
