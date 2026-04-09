@@ -53,15 +53,35 @@ exports.main = async (event, context) => {
     const gender = userProfile.role === 'girl' ? '女' : '男';
 
     // 构建打卡数据描述
-    const breakfastStatus = checkinData.breakfast?.completed ? '已完成' : '未完成';
-    const breakfastFood = checkinData.breakfast?.food || '未记录';
-    const breakfastCal = checkinData.breakfast?.calories ? `，约${checkinData.breakfast.calories}大卡` : '';
-    const lunchStatus = checkinData.lunch?.completed ? '已完成' : '未完成';
-    const lunchFood = checkinData.lunch?.food || '未记录';
-    const lunchCal = checkinData.lunch?.calories ? `，约${checkinData.lunch.calories}大卡` : '';
-    const dinnerStatus = checkinData.dinner?.completed ? '已完成' : '未完成';
-    const dinnerFood = checkinData.dinner?.food || '未记录';
-    const dinnerCal = checkinData.dinner?.calories ? `，约${checkinData.dinner.calories}大卡` : '';
+    const formatMealInfo = (meal, label) => {
+      const status = meal?.completed ? '已完成' : '未完成';
+      if (!meal?.completed) return `- ${label}：${status}`;
+
+      const food = meal?.food || '未记录';
+      const cal = meal?.calories ? `，共${meal.calories}大卡` : '';
+
+      const items = meal?.items || [];
+      let itemsDetail = '';
+      if (items.length > 0) {
+        const itemStrs = items.map(i => `${i.name}(${i.serving || '1份'}, ${i.calories}大卡)`).join('、');
+        itemsDetail = itemStrs;
+      } else {
+        itemsDetail = food;
+      }
+
+      const protein = meal?.totalProtein || 0;
+      const carbs = meal?.totalCarbs || 0;
+      const fat = meal?.totalFat || 0;
+      const macrosLine = (protein || carbs || fat)
+        ? `\n  蛋白质 ${protein}g | 碳水 ${carbs}g | 脂肪 ${fat}g`
+        : '';
+
+      return `- ${label}：${status}，${itemsDetail}${cal}${macrosLine}`;
+    };
+
+    const breakfastLine = formatMealInfo(checkinData.breakfast, '早餐');
+    const lunchLine = formatMealInfo(checkinData.lunch, '午餐');
+    const dinnerLine = formatMealInfo(checkinData.dinner, '晚餐');
     const exerciseStatus = checkinData.exercise ? '已完成' : '未完成';
     const exerciseDetail = checkinData.exerciseDetail || '无';
     const exerciseCalories = checkinData.exerciseCalories || 0;
@@ -83,9 +103,9 @@ ${lastWeightInfo}
 今日打卡数据：
 ${weightInfo}
 - 饮水量：${checkinData.water} ml
-- 早餐：${breakfastStatus}，${breakfastFood}${breakfastCal}
-- 午餐：${lunchStatus}，${lunchFood}${lunchCal}
-- 晚餐：${dinnerStatus}，${dinnerFood}${dinnerCal}
+${breakfastLine}
+${lunchLine}
+${dinnerLine}
 - 运动：${exerciseStatus}，${exerciseDetail}，消耗 ${exerciseCalories} 大卡
 - 饱腹指数：${checkinData.satiety}/10
 
@@ -149,6 +169,15 @@ ${weightInfo}
 以下情况必须在建议中明确提醒：
 • 热量 <800 大卡：热量摄入过低，可能影响健康和代谢，建议适当增加营养摄入
 • 饱腹指数 0-2：过度饥饿状态，可能导致暴饮暴食反弹，建议适当加餐
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+【宏量营养素分析】
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+如果提供了蛋白质、碳水、脂肪数据，请在建议中分析：
+• 蛋白质是否充足（减脂建议每日 50-80g，增重建议每日 80-120g）
+• 碳水和脂肪比例是否合理
+• 给出具体的食物调整建议（如"蛋白质偏低，建议增加鸡蛋或鸡胸肉"）
 ${checkinData.weight ? `
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 【体重变化趋势】
@@ -164,8 +193,11 @@ ${checkinData.weight ? `
 {
   "total": 分数（整数，0-100）,
   "estimatedIntake": 估算摄入热量（大卡，整数）,
+  "totalProtein": 估算总蛋白质（g，浮点数，无数据时为0）,
+  "totalCarbs": 估算总碳水（g，浮点数，无数据时为0）,
+  "totalFat": 估算总脂肪（g，浮点数，无数据时为0）,
   "comment": "简短评语（2-3句话）",
-  "suggestions": "具体建议（如有健康风险必须提醒）"
+  "suggestions": "具体建议（含宏量营养素分析和食物调整建议）"
 }
 
 注意：只返回JSON，不要返回其他内容。`;
@@ -235,6 +267,9 @@ ${checkinData.weight ? `
         total: Math.min(100, Math.max(0, scoreResult.total || 0)),
         estimatedIntake: scoreResult.estimatedIntake || 0,
         estimatedBurn: exerciseCalories,
+        totalProtein: parseFloat(scoreResult.totalProtein) || 0,
+        totalCarbs: parseFloat(scoreResult.totalCarbs) || 0,
+        totalFat: parseFloat(scoreResult.totalFat) || 0,
         comment: scoreResult.comment || '',
         suggestions: scoreResult.suggestions || ''
       }
