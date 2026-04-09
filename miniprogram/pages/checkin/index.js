@@ -8,9 +8,9 @@ Page({
       date: formatDate(new Date()),
       weight: 0,
       water: 0,
-      breakfast: { completed: false, food: '', calories: 0, imageFileId: '', items: [], totalProtein: 0, totalCarbs: 0, totalFat: 0 },
-      lunch: { completed: false, food: '', calories: 0, imageFileId: '', items: [], totalProtein: 0, totalCarbs: 0, totalFat: 0 },
-      dinner: { completed: false, food: '', calories: 0, imageFileId: '', items: [], totalProtein: 0, totalCarbs: 0, totalFat: 0 },
+      breakfast: { completed: false, food: '', calories: 0, imageFileIds: [], items: [], totalProtein: 0, totalCarbs: 0, totalFat: 0 },
+      lunch: { completed: false, food: '', calories: 0, imageFileIds: [], items: [], totalProtein: 0, totalCarbs: 0, totalFat: 0 },
+      dinner: { completed: false, food: '', calories: 0, imageFileIds: [], items: [], totalProtein: 0, totalCarbs: 0, totalFat: 0 },
       exercise: false,
       exerciseDetail: '',
       exerciseCalories: 0,
@@ -63,13 +63,18 @@ Page({
       if (existing) {
         const normalizeMeal = (meal) => {
           if (!meal || typeof meal !== 'object') {
-            return { completed: !!meal, food: '', calories: 0, imageFileId: '', items: [], totalProtein: 0, totalCarbs: 0, totalFat: 0 };
+            return { completed: !!meal, food: '', calories: 0, imageFileIds: [], items: [], totalProtein: 0, totalCarbs: 0, totalFat: 0 };
+          }
+          // Backward compatibility: migrate imageFileId (string) to imageFileIds (array)
+          let imageFileIds = meal.imageFileIds || [];
+          if (imageFileIds.length === 0 && meal.imageFileId) {
+            imageFileIds = [meal.imageFileId];
           }
           return {
             completed: meal.completed || false,
             food: meal.food || '',
             calories: meal.calories || 0,
-            imageFileId: meal.imageFileId || '',
+            imageFileIds,
             items: meal.items || [],
             totalProtein: meal.totalProtein || 0,
             totalCarbs: meal.totalCarbs || 0,
@@ -140,19 +145,23 @@ Page({
 
   deleteMealImage(e) {
     const key = e.currentTarget.dataset.key;
-    const oldFileId = this.data.form[key].imageFileId;
-    if (oldFileId) {
-      wx.cloud.deleteFile({ fileList: [oldFileId] }).catch(() => {});
+    const index = parseInt(e.currentTarget.dataset.index);
+    const imageFileIds = [...this.data.form[key].imageFileIds];
+    const removedId = imageFileIds.splice(index, 1)[0];
+    if (removedId) {
+      wx.cloud.deleteFile({ fileList: [removedId] }).catch(() => {});
     }
-    this.setData({
-      [`form.${key}.imageFileId`]: '',
-      [`form.${key}.food`]: '',
-      [`form.${key}.calories`]: 0,
-      [`form.${key}.items`]: [],
-      [`form.${key}.totalProtein`]: 0,
-      [`form.${key}.totalCarbs`]: 0,
-      [`form.${key}.totalFat`]: 0
-    });
+    const updates = { [`form.${key}.imageFileIds`]: imageFileIds };
+    // Clear nutrition data when all images removed
+    if (imageFileIds.length === 0) {
+      updates[`form.${key}.food`] = '';
+      updates[`form.${key}.calories`] = 0;
+      updates[`form.${key}.items`] = [];
+      updates[`form.${key}.totalProtein`] = 0;
+      updates[`form.${key}.totalCarbs`] = 0;
+      updates[`form.${key}.totalFat`] = 0;
+    }
+    this.setData(updates);
   },
 
   chooseMealImage(e) {
@@ -173,34 +182,38 @@ Page({
     this.setData({ [`recognizing.${key}`]: true });
 
     try {
-      // Clean up old image if re-taking
-      const oldFileId = this.data.form[key].imageFileId;
-      if (oldFileId) {
-        wx.cloud.deleteFile({ fileList: [oldFileId] }).catch(() => {});
-      }
-
       const uploadRes = await wx.cloud.uploadFile({
         cloudPath: `meal-images/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`,
         filePath: tempFilePath
       });
 
       const fileID = uploadRes.fileID;
-      this.setData({ [`form.${key}.imageFileId`]: fileID });
+      const imageFileIds = [...this.data.form[key].imageFileIds, fileID];
+      this.setData({ [`form.${key}.imageFileIds`]: imageFileIds });
 
       const recognizeRes = await wx.cloud.callFunction({
         name: 'aiMealRecognize',
-        data: { fileID }
+         { fileID }
       });
 
       if (recognizeRes.result && recognizeRes.result.success) {
         const { food, calories, items, totalProtein, totalCarbs, totalFat } = recognizeRes.result.data;
+        // Merge with existing items from previous photos
+        const existingItems = this.data.form[key].items || [];
+        const mergedItems = [...existingItems, ...(items || [])];
+        const existingFood = this.data.form[key].food;
+        const mergedFood = existingFood ? `${existingFood}、${food}` : food;
+        const mergedCalories = (this.data.form[key].calories || 0) + (calories || 0);
+        const mergedProtein = (this.data.form[key].totalProtein || 0) + (totalProtein || 0);
+        const mergedCarbs = (this.data.form[key].totalCarbs || 0) + (totalCarbs || 0);
+        const mergedFat = (this.data.form[key].totalFat || 0) + (totalFat || 0);
         this.setData({
-          [`form.${key}.food`]: food,
-          [`form.${key}.calories`]: calories,
-          [`form.${key}.items`]: items || [],
-          [`form.${key}.totalProtein`]: totalProtein || 0,
-          [`form.${key}.totalCarbs`]: totalCarbs || 0,
-          [`form.${key}.totalFat`]: totalFat || 0
+          [`form.${key}.food`]: mergedFood,
+          [`form.${key}.calories`]: mergedCalories,
+          [`form.${key}.items`]: mergedItems,
+          [`form.${key}.totalProtein`]: Math.round(mergedProtein * 10) / 10,
+          [`form.${key}.totalCarbs`]: Math.round(mergedCarbs * 10) / 10,
+          [`form.${key}.totalFat`]: Math.round(mergedFat * 10) / 10
         });
       } else {
         console.error('AI recognition failed:', recognizeRes.result?.error);

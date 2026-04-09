@@ -399,49 +399,63 @@
   color: #9ca3af;
 }
 
-.meal-image-preview-wrap {
+.meal-image-scroll {
+  width: 100%;
+  white-space: nowrap;
+  margin-bottom: 12rpx;
+}
+
+.meal-image-list {
+  display: inline-flex;
+  gap: 12rpx;
+}
+
+.meal-image-item {
   position: relative;
-  width: 200rpx;
-  height: 200rpx;
+  width: 160rpx;
+  height: 160rpx;
+  flex-shrink: 0;
 }
 
 .meal-image-preview {
-  width: 200rpx;
-  height: 200rpx;
-  border-radius: 16rpx;
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 12rpx;
 }
 
-.meal-image-actions {
+.meal-image-delete-btn {
   position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 200rpx;
-  height: 56rpx;
-  display: flex;
-  border-radius: 0 0 16rpx 16rpx;
-  overflow: hidden;
-}
-
-.meal-image-retake {
-  flex: 1;
-  height: 56rpx;
-  background: rgba(0, 0, 0, 0.5);
+  top: -12rpx;
+  right: -12rpx;
+  width: 40rpx;
+  height: 40rpx;
+  background: rgba(220, 38, 38, 0.85);
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #fff;
-  font-size: 22rpx;
+  font-size: 24rpx;
+  font-weight: bold;
 }
 
-.meal-image-delete {
-  flex: 1;
-  height: 56rpx;
-  background: rgba(220, 38, 38, 0.7);
+.meal-image-add-btn {
+  width: 160rpx;
+  height: 160rpx;
+  flex-shrink: 0;
+  background: #f3f4f6;
+  border: 4rpx dashed #d1d5db;
+  border-radius: 12rpx;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
-  font-size: 22rpx;
+}
+
+.meal-image-add-icon {
+  font-size: 48rpx;
+  color: #9ca3af;
+  font-weight: 300;
+  line-height: 1;
 }
 
 /* Recognizing loading */

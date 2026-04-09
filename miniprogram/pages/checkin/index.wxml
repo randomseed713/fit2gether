@@ -64,31 +64,27 @@
           <view class="meal-detail" wx:if="{{form[item.key].completed}}">
             <!-- Image upload -->
             <view class="meal-image-area">
+              <scroll-view wx:if="{{form[item.key].imageFileIds.length > 0}}" class="meal-image-scroll" scroll-x>
+                <view class="meal-image-list">
+                  <view class="meal-image-item" wx:for="{{form[item.key].imageFileIds}}" wx:for-item="imgId" wx:for-index="imgIdx" wx:key="*this">
+                    <image class="meal-image-preview" src="{{imgId}}" mode="aspectFill" />
+                    <view class="meal-image-delete-btn" bindtap="deleteMealImage" data-key="{{item.key}}" data-index="{{imgIdx}}">
+                      <text>x</text>
+                    </view>
+                  </view>
+                  <view class="meal-image-add-btn" bindtap="chooseMealImage" data-key="{{item.key}}">
+                    <text class="meal-image-add-icon">+</text>
+                  </view>
+                </view>
+              </scroll-view>
               <view
-                wx:if="{{!form[item.key].imageFileId}}"
+                wx:else
                 class="meal-image-btn"
                 bindtap="chooseMealImage"
                 data-key="{{item.key}}"
               >
                 <text class="meal-image-btn-icon">+</text>
                 <text class="meal-image-btn-text">拍照识别</text>
-              </view>
-              <view wx:else class="meal-image-preview-wrap">
-                <image
-                  class="meal-image-preview"
-                  src="{{form[item.key].imageFileId}}"
-                  mode="aspectFill"
-                  bindtap="chooseMealImage"
-                  data-key="{{item.key}}"
-                />
-                <view class="meal-image-actions">
-                  <view class="meal-image-retake" bindtap="chooseMealImage" data-key="{{item.key}}">
-                    <text>重拍</text>
-                  </view>
-                  <view class="meal-image-delete" bindtap="deleteMealImage" data-key="{{item.key}}">
-                    <text>删除</text>
-                  </view>
-                </view>
               </view>
             </view>
             <!-- Recognizing loading -->
