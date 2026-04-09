@@ -368,3 +368,106 @@
   color: #6b7280;
   text-decoration: underline;
 }
+
+/* Meal image upload */
+.meal-image-area {
+  margin-bottom: 16rpx;
+}
+
+.meal-image-btn {
+  width: 100%;
+  height: 160rpx;
+  background: #f3f4f6;
+  border: 4rpx dashed #d1d5db;
+  border-radius: 16rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+}
+
+.meal-image-btn-icon {
+  font-size: 48rpx;
+  color: #9ca3af;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.meal-image-btn-text {
+  font-size: 24rpx;
+  color: #9ca3af;
+}
+
+.meal-image-preview-wrap {
+  position: relative;
+  width: 200rpx;
+  height: 200rpx;
+}
+
+.meal-image-preview {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 16rpx;
+}
+
+.meal-image-retake {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200rpx;
+  height: 56rpx;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 0 0 16rpx 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 22rpx;
+}
+
+/* Recognizing loading */
+.meal-recognizing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16rpx;
+  margin-bottom: 12rpx;
+}
+
+.meal-recognizing-text {
+  font-size: 24rpx;
+  color: #f59e0b;
+  font-weight: 500;
+}
+
+/* Calories input */
+.meal-calories-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-top: 12rpx;
+}
+
+.meal-calories-label {
+  font-size: 24rpx;
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+.meal-calories-input {
+  flex: 1;
+  height: 64rpx;
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 0 16rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #f43f5e;
+}
+
+.meal-calories-unit {
+  font-size: 24rpx;
+  color: #9ca3af;
+  white-space: nowrap;
+}
