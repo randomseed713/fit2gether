@@ -58,8 +58,17 @@ exports.main = async (event, context) => {
     const imageUrl = fileInfo.tempFileURL;
     console.log('Image temp URL obtained:', imageUrl.substring(0, 80));
 
-    const prompt = `你是一位专业营养师。请识别图片中的食物，估算总热量。
-返回 JSON 格式：{"food": "食物名称（多个用顿号分隔）", "calories": 估算总热量（整数，单位大卡）}
+    const prompt = `你是一位专业营养师。请识别图片中的食物，估算每种食物的营养数据。
+返回 JSON 格式：
+{
+  "items": [
+    {"name": "食物名", "calories": 热量(整数,大卡), "protein": 蛋白质(浮点数,g), "carbs": 碳水(浮点数,g), "fat": 脂肪(浮点数,g), "serving": "份量描述如1碗(150g)"}
+  ],
+  "totalCalories": 总热量(整数,大卡),
+  "totalProtein": 总蛋白质(浮点数,g),
+  "totalCarbs": 总碳水(浮点数,g),
+  "totalFat": 总脂肪(浮点数,g)
+}
 只返回 JSON，不要返回其他内容。`;
 
     const apiKey = process.env.DASHSCOPE_API_KEY || 'sk-a70fcedd33cb4504b8375d999ac49a5c';
@@ -103,11 +112,25 @@ exports.main = async (event, context) => {
       return { success: false, error: 'Failed to parse AI response', rawResponse: responseText };
     }
 
+    const items = parsed.items || [];
+    const foodNames = items.map(item => item.name).join('、');
+
     return {
       success: true,
       data: {
-        food: parsed.food || '',
-        calories: parseInt(parsed.calories) || 0
+        food: foodNames || parsed.food || '',
+        calories: parseInt(parsed.totalCalories) || parseInt(parsed.calories) || 0,
+        items: items.map(item => ({
+          name: item.name || '',
+          calories: parseInt(item.calories) || 0,
+          protein: parseFloat(item.protein) || 0,
+          carbs: parseFloat(item.carbs) || 0,
+          fat: parseFloat(item.fat) || 0,
+          serving: item.serving || ''
+        })),
+        totalProtein: parseFloat(parsed.totalProtein) || 0,
+        totalCarbs: parseFloat(parsed.totalCarbs) || 0,
+        totalFat: parseFloat(parsed.totalFat) || 0
       }
     };
 
