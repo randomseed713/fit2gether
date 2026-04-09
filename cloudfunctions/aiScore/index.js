@@ -55,13 +55,16 @@ exports.main = async (event, context) => {
     // 构建打卡数据描述
     const breakfastStatus = checkinData.breakfast?.completed ? '已完成' : '未完成';
     const breakfastFood = checkinData.breakfast?.food || '未记录';
+    const breakfastCal = checkinData.breakfast?.calories ? `，约${checkinData.breakfast.calories}大卡` : '';
     const lunchStatus = checkinData.lunch?.completed ? '已完成' : '未完成';
     const lunchFood = checkinData.lunch?.food || '未记录';
+    const lunchCal = checkinData.lunch?.calories ? `，约${checkinData.lunch.calories}大卡` : '';
     const dinnerStatus = checkinData.dinner?.completed ? '已完成' : '未完成';
     const dinnerFood = checkinData.dinner?.food || '未记录';
+    const dinnerCal = checkinData.dinner?.calories ? `，约${checkinData.dinner.calories}大卡` : '';
     const exerciseStatus = checkinData.exercise ? '已完成' : '未完成';
     const exerciseDetail = checkinData.exerciseDetail || '无';
-    const exerciseDuration = checkinData.exerciseDuration || 0;
+    const exerciseCalories = checkinData.exerciseCalories || 0;
 
     // 构建体重相关信息（用户没填体重时不显示）
     const weightInfo = checkinData.weight ? `- 体重：${checkinData.weight} 斤` : '';
@@ -80,64 +83,64 @@ ${lastWeightInfo}
 今日打卡数据：
 ${weightInfo}
 - 饮水量：${checkinData.water} ml
-- 早餐：${breakfastStatus}，${breakfastFood}
-- 午餐：${lunchStatus}，${lunchFood}
-- 晚餐：${dinnerStatus}，${dinnerFood}
-- 运动：${exerciseStatus}，${exerciseDetail}，${exerciseDuration}分钟
+- 早餐：${breakfastStatus}，${breakfastFood}${breakfastCal}
+- 午餐：${lunchStatus}，${lunchFood}${lunchCal}
+- 晚餐：${dinnerStatus}，${dinnerFood}${dinnerCal}
+- 运动：${exerciseStatus}，${exerciseDetail}，消耗 ${exerciseCalories} 大卡
 - 饱腹指数：${checkinData.satiety}/10
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 【详细评分标准】总分 100 分
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-一、饮食完成度和热量（50分）
+一、饮食完成度和热量（60分）
 
 【减脂目标】
-• 热量 1000-1200 大卡 → 50分（最佳）
-• 热量 1200-1400 大卡 → 42分
-• 热量 <1000 大卡 → 25分（过低）
-• 热量 >1400 大卡 → 25分
+• 热量 800-1000 大卡 → 60分（最佳）
+• 热量 1000-1200 大卡 → 50分
+• 热量 <800 大卡 → 30分（过低）
+• 热量 >1200 大卡 → 30分
 • 未记录饮食 → 0分
 
 【增重目标】
-• 三餐全部完成 + 热量 2300-2500 大卡 → 50分（最佳）
-• 三餐全部完成 + 热量 2000-2300 大卡 → 42分
-• 三餐全部完成 + 热量 >2500 大卡 → 42分
-• 三餐全部完成 + 热量 <2000 大卡 → 30分
-• 缺一餐 → 扣15分
-• 缺两餐 → 扣30分
+• 三餐全部完成 + 热量 2300-2500 大卡 → 60分（最佳）
+• 三餐全部完成 + 热量 2000-2300 大卡 → 50分
+• 三餐全部完成 + 热量 >2500 大卡 → 50分
+• 三餐全部完成 + 热量 <2000 大卡 → 36分
+• 缺一餐 → 扣18分
+• 缺两餐 → 扣36分
 
-二、运动情况和热量消耗（25分）
+二、运动情况和热量消耗（20分）
 
 【减脂目标】（有氧运动：快走、跳操等）
-• 消耗 200-300 大卡 → 25分（最佳）
-• 消耗 ≥300 大卡 → 22分
-• 消耗 100-200 大卡 → 18分
-• 消耗 <100 大卡 → 10分
+• 消耗 200-300 大卡 → 20分（最佳）
+• 消耗 ≥300 大卡 → 18分
+• 消耗 100-200 大卡 → 14分
+• 消耗 <100 大卡 → 8分
 • 未运动 → 0分
 
 【增重目标】（力量训练）
-• 消耗 100-200 大卡 → 25分（最佳，适度运动）
-• 消耗 <100 大卡 → 22分
-• 消耗 200-300 大卡 → 20分
-• 消耗 ≥300 大卡 → 15分（消耗过多）
-• 未运动 → 18分
+• 消耗 100-200 大卡 → 20分（最佳，适度运动）
+• 消耗 <100 大卡 → 18分
+• 消耗 200-300 大卡 → 16分
+• 消耗 ≥300 大卡 → 12分（消耗过多）
+• 未运动 → 14分
 
-三、饱腹指数（25分）
+三、饱腹指数（20分）
 
 【减脂目标】（适度饥饿为佳）
-• 指数 3-4 → 25分（轻微饥饿，控制得当）
-• 指数 5-6 → 20分（适中）
-• 指数 0-2 → 15分（过度饥饿，有反弹风险）
-• 指数 7-8 → 10分
-• 指数 9-10 → 5分
+• 指数 3-4 → 20分（轻微饥饿，控制得当）
+• 指数 5-6 → 16分（适中）
+• 指数 0-2 → 12分（过度饥饿，有反弹风险）
+• 指数 7-8 → 8分
+• 指数 9-10 → 4分
 
 【增重目标】（高饱腹为佳）
-• 指数 8-10 → 25分
-• 指数 6-7 → 20分
-• 指数 5 → 15分
-• 指数 3-4 → 10分
-• 指数 0-2 → 5分
+• 指数 8-10 → 20分
+• 指数 6-7 → 16分
+• 指数 5 → 12分
+• 指数 3-4 → 8分
+• 指数 0-2 → 4分
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 【健康风险提示】
@@ -161,7 +164,6 @@ ${checkinData.weight ? `
 {
   "total": 分数（整数，0-100）,
   "estimatedIntake": 估算摄入热量（大卡，整数）,
-  "estimatedBurn": 估算消耗热量（大卡，整数）,
   "comment": "简短评语（2-3句话）",
   "suggestions": "具体建议（如有健康风险必须提醒）"
 }
@@ -232,7 +234,7 @@ ${checkinData.weight ? `
       score: {
         total: Math.min(100, Math.max(0, scoreResult.total || 0)),
         estimatedIntake: scoreResult.estimatedIntake || 0,
-        estimatedBurn: scoreResult.estimatedBurn || 0,
+        estimatedBurn: exerciseCalories,
         comment: scoreResult.comment || '',
         suggestions: scoreResult.suggestions || ''
       }
