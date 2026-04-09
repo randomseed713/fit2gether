@@ -558,3 +558,26 @@
   color: #a16207;
   line-height: 1.5;
 }
+
+/* Score macros summary */
+.score-macros {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  margin-top: 16rpx;
+  padding: 16rpx;
+  background: #fffbeb;
+  border-radius: 12rpx;
+}
+
+.macros-text {
+  font-size: 24rpx;
+  font-weight: 500;
+  color: #92400e;
+}
+
+.macros-divider {
+  font-size: 20rpx;
+  color: #d1d5db;
+}

@@ -89,6 +89,13 @@
             <text class="detail-value">{{todayScore.estimatedBurn}} kcal</text>
           </view>
         </view>
+        <view class="score-macros" wx:if="{{todayScore.totalProtein || todayScore.totalCarbs || todayScore.totalFat}}">
+          <text class="macros-text">蛋白质 {{todayScore.totalProtein}}g</text>
+          <text class="macros-divider">|</text>
+          <text class="macros-text">碳水 {{todayScore.totalCarbs}}g</text>
+          <text class="macros-divider">|</text>
+          <text class="macros-text">脂肪 {{todayScore.totalFat}}g</text>
+        </view>
         <view class="score-comment" wx:if="{{todayScore.comment}}">
           <text class="comment-label">点评</text>
           <text class="comment-text">{{todayScore.comment}}</text>
