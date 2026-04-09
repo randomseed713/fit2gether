@@ -1,5 +1,6 @@
 // pages/checkin/index.js
 const { checkinDB, formatDate } = require('../../utils/db');
+const { calculateMeal } = require('../../utils/nutrition-db');
 
 Page({
   data: {
@@ -7,9 +8,9 @@ Page({
       date: formatDate(new Date()),
       weight: 0,
       water: 0,
-      breakfast: { completed: false, food: '', calories: 0, imageFileId: '' },
-      lunch: { completed: false, food: '', calories: 0, imageFileId: '' },
-      dinner: { completed: false, food: '', calories: 0, imageFileId: '' },
+      breakfast: { completed: false, food: '', calories: 0, imageFileId: '', items: [], totalProtein: 0, totalCarbs: 0, totalFat: 0 },
+      lunch: { completed: false, food: '', calories: 0, imageFileId: '', items: [], totalProtein: 0, totalCarbs: 0, totalFat: 0 },
+      dinner: { completed: false, food: '', calories: 0, imageFileId: '', items: [], totalProtein: 0, totalCarbs: 0, totalFat: 0 },
       exercise: false,
       exerciseDetail: '',
       exerciseCalories: 0,
@@ -28,10 +29,14 @@ Page({
       total: 0,
       estimatedIntake: 0,
       estimatedBurn: 0,
+      totalProtein: 0,
+      totalCarbs: 0,
+      totalFat: 0,
       comment: '',
       suggestions: ''
     },
-    recognizing: { breakfast: false, lunch: false, dinner: false }
+    recognizing: { breakfast: false, lunch: false, dinner: false },
+    expanded: { breakfast: false, lunch: false, dinner: false }
   },
 
   onLoad() {
@@ -58,13 +63,17 @@ Page({
       if (existing) {
         const normalizeMeal = (meal) => {
           if (!meal || typeof meal !== 'object') {
-            return { completed: !!meal, food: '', calories: 0, imageFileId: '' };
+            return { completed: !!meal, food: '', calories: 0, imageFileId: '', items: [], totalProtein: 0, totalCarbs: 0, totalFat: 0 };
           }
           return {
             completed: meal.completed || false,
             food: meal.food || '',
             calories: meal.calories || 0,
-            imageFileId: meal.imageFileId || ''
+            imageFileId: meal.imageFileId || '',
+            items: meal.items || [],
+            totalProtein: meal.totalProtein || 0,
+            totalCarbs: meal.totalCarbs || 0,
+            totalFat: meal.totalFat || 0
           };
         };
         this.setData({
@@ -167,10 +176,14 @@ Page({
       });
 
       if (recognizeRes.result && recognizeRes.result.success) {
-        const { food, calories } = recognizeRes.result.data;
+        const { food, calories, items, totalProtein, totalCarbs, totalFat } = recognizeRes.result.data;
         this.setData({
           [`form.${key}.food`]: food,
-          [`form.${key}.calories`]: calories
+          [`form.${key}.calories`]: calories,
+          [`form.${key}.items`]: items || [],
+          [`form.${key}.totalProtein`]: totalProtein || 0,
+          [`form.${key}.totalCarbs`]: totalCarbs || 0,
+          [`form.${key}.totalFat`]: totalFat || 0
         });
       } else {
         console.error('AI recognition failed:', recognizeRes.result?.error);
@@ -189,6 +202,37 @@ Page({
     this.setData({
       [`form.${key}.calories`]: parseInt(e.detail.value) || 0
     });
+  },
+
+  toggleNutritionDetail(e) {
+    const key = e.currentTarget.dataset.key;
+    this.setData({
+      [`expanded.${key}`]: !this.data.expanded[key]
+    });
+  },
+
+  onMealFoodBlur(e) {
+    const key = e.currentTarget.dataset.key;
+    const meal = this.data.form[key];
+    // Only fallback when no AI items exist and user typed food manually
+    if (meal.food && (!meal.items || meal.items.length === 0)) {
+      const foodNames = meal.food.split(/[、,，\s]+/);
+      const result = calculateMeal(foodNames);
+      if (result.items.length > 0) {
+        this.setData({
+          [`form.${key}.items`]: result.items,
+          [`form.${key}.totalProtein`]: result.totalProtein,
+          [`form.${key}.totalCarbs`]: result.totalCarbs,
+          [`form.${key}.totalFat`]: result.totalFat
+        });
+        // Also set calories if not already set
+        if (!meal.calories) {
+          this.setData({
+            [`form.${key}.calories`]: result.totalCalories
+          });
+        }
+      }
+    }
   },
 
   toggleExercise() {
