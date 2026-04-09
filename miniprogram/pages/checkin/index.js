@@ -56,10 +56,24 @@ Page({
     try {
       const existing = await checkinDB.getByDate(userInfo.uid, form.date);
       if (existing) {
+        const normalizeMeal = (meal) => {
+          if (!meal || typeof meal !== 'object') {
+            return { completed: !!meal, food: '', calories: 0, imageFileId: '' };
+          }
+          return {
+            completed: meal.completed || false,
+            food: meal.food || '',
+            calories: meal.calories || 0,
+            imageFileId: meal.imageFileId || ''
+          };
+        };
         this.setData({
           form: {
             ...form,
-            ...existing
+            ...existing,
+            breakfast: normalizeMeal(existing.breakfast),
+            lunch: normalizeMeal(existing.lunch),
+            dinner: normalizeMeal(existing.dinner)
           },
           existingCheckin: existing,
           waterPercent: Math.min(100, (existing.water / 2000) * 100)
@@ -133,6 +147,12 @@ Page({
     this.setData({ [`recognizing.${key}`]: true });
 
     try {
+      // Clean up old image if re-taking
+      const oldFileId = this.data.form[key].imageFileId;
+      if (oldFileId) {
+        wx.cloud.deleteFile({ fileList: [oldFileId] }).catch(() => {});
+      }
+
       const uploadRes = await wx.cloud.uploadFile({
         cloudPath: `meal-images/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`,
         filePath: tempFilePath
